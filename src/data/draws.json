@@ -1,7 +1,7 @@
 {
  "source": "IRCC Express Entry rounds (fetched automatically by scripts/update-draws.ts). Verify at IRCC.",
  "sourceUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate/policies-operational-instructions-agreements/ministerial-instructions/express-entry-rounds.html",
- "updated": "2026-11-02",
+ "updated": "2026-11-30",
  "categories": {
   "all-program": "All-Program",
   "cec": "CEC",
@@ -20,6 +20,27 @@
   "other": "Other"
  },
  "draws": [
+  {
+   "draw": 456,
+   "date": "2026-11-26",
+   "category": "stem",
+   "itas": 600,
+   "crs": 547
+  },
+  {
+   "draw": 455,
+   "date": "2026-11-25",
+   "category": "french",
+   "itas": 6000,
+   "crs": 401
+  },
+  {
+   "draw": 454,
+   "date": "2026-11-23",
+   "category": "pnp",
+   "itas": 1999,
+   "crs": 673
+  },
   {
    "draw": 453,
    "date": "2026-10-28",
@@ -65,7 +86,7 @@
   {
    "draw": 447,
    "date": "2026-10-01",
-   "category": "other",
+   "category": "fst",
    "itas": 3500,
    "crs": 476
   },
@@ -338,7 +359,7 @@
   {
    "draw": 408,
    "date": "2026-04-02",
-   "category": "other",
+   "category": "fst",
    "itas": 3000,
    "crs": 477
   },

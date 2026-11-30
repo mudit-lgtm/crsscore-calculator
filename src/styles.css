@@ -411,3 +411,34 @@ html {
 .crs-consent__btns button:first-child{background:#d32f2f;color:#fff}
 .crs-consent__panel{max-width:600px;margin:0 auto;display:grid;gap:8px}
 .crs-consent__panel p{margin:0}
+
+/* Keep consent controls in the page flow on phones so they never cover calculators. */
+@media (max-width: 640px) {
+  .crs-consent {
+    position: static;
+    inset: auto;
+    z-index: auto;
+    width: 100%;
+    box-shadow: none;
+    padding: 14px 16px;
+  }
+  .crs-consent__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+  .crs-consent__row p,
+  .crs-consent__panel label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .crs-consent__btns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
+    width: 100%;
+  }
+  .crs-consent__btns button {
+    min-height: 40px;
+    white-space: normal;
+  }
+}

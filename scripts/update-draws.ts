@@ -45,7 +45,8 @@ function categoryOf(drawName: string): string {
 
 // A local copy can be passed with `--from <file>` (or env IRCC_JSON) when
 // canada.ca drops the connection — the parser only needs the same payload.
-const cacheArg = process.argv[process.argv.indexOf("--from") + 1] || process.env.IRCC_JSON;
+const fromIndex = process.argv.indexOf("--from");
+const cacheArg = (fromIndex >= 0 ? process.argv[fromIndex + 1] : undefined) || process.env.IRCC_JSON;
 
 async function loadRounds(): Promise<Record<string, string>[]> {
   if (cacheArg) {

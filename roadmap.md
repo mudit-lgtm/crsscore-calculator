@@ -15,3 +15,8 @@
 - [ ] Remove +200/+50 job-offer points and LMIA mentions from all other calculator pages
 - [ ] Remove job-offer points copy from guide/FAQ pages and route-head JSON-LD
 - [ ] Verify: tests, build, Playwright check of homepage calculator + smoke of other calculators
+
+# Current request
+- [ ] Repair the incomplete STEM calculator script and verify scoring/eligibility interactions
+- [ ] Keep cookie consent and settings from covering mobile calculator controls
+- [ ] Refresh official IRCC draw cutoffs across shared data and page tokens

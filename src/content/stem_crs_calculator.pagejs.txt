@@ -214,3 +214,15 @@ function crsToggleMenu(){
     btn.classList.toggle('open');
     btn.setAttribute('aria-expanded', String(btn.classList.contains('open')));
   }
+
+  // Keep the calculator's legacy inline controls working inside the scoped script.
+  Object.assign(window, {
+    checkEligibility,
+    toggleSpouse,
+    toggleLang2,
+    toggleSpouseLang,
+    calculateCRS,
+    copyScore,
+    shareWA,
+    toggleFAQ,
+  });
