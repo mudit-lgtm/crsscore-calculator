@@ -80,7 +80,7 @@ const hasSpouse = document.getElementById('spouseToggle').checked;
     l2: null,
     cwe: gi('canadaExp'),
     fw: gi('foreignExp'),
-    sp: hasSpouse ? { edu: gi('spouseEdu'), clb: null, cwe: gi('spouseCanExp') } : null,
+    sp: hasSpouse ? { edu: gi('spouseEdu'), clb: gi('spouseLang') >= 4 ? [gi('spouseLang'),gi('spouseLang'),gi('spouseLang'),gi('spouseLang')] : null, cwe: gi('spouseCanExp') } : null,
     pnp: gi('pnp') > 0,
     sibling: gi('sibling'),
     french: gi('frenchBonus'),

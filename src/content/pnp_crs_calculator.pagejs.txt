@@ -74,7 +74,7 @@ function calculatePNP() {
     l2: null,
     cwe: gi('canadian-exp'),
     fw: gi('foreign-exp'),
-    sp: married ? { edu: 0, clb: null, cwe: 0 } : null,
+    sp: married ? { edu: gi('spouse-edu'), clb: gi('spouse-lang') >= 4 ? [gi('spouse-lang'),gi('spouse-lang'),gi('spouse-lang'),gi('spouse-lang')] : null, cwe: gi('spouse-exp') } : null,
     pnp: province !== 'none',
     sibling: gi('sibling'),
     french: gi('french-bonus'),
@@ -155,3 +155,7 @@ function copyResults() {
   });
 }
   
+document.getElementById('marital').addEventListener('change', function () {
+  var show = this.value === 'married';
+  document.querySelectorAll('.sp-only').forEach(function (e) { e.style.display = show ? '' : 'none'; });
+});

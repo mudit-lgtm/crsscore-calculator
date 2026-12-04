@@ -21,15 +21,8 @@
   // ── Language points (CRS: singles max 136, with spouse max 128) ──
   function getLangPoints(s, l, r, w) { return s + l + r + w; }
 
-  // ── FSW Language 67-grid mapping from CLB values in CRS dropdowns ──
-  // CRS values: 0=CLB≤4, 6=CLB5, 8=CLB6, 15=CLB7, 22=CLB8, 29=CLB9, 32=CLB10+
-  function crsValToFswLangGrid(val) {
-    const m = {0:0, 6:4, 8:5, 15:17, 22:20, 29:24, 32:28};
-    return m[val] !== undefined ? m[val] : 0;
-  }
-
   // ── FSW 67-point grid calculation ──
-  function calcFsw67() {
+  function calcFsw67(clb) {
     const gridAge   = parseFloat(document.getElementById('fswAge').value)   || 0;
     const gridEdu   = parseFloat(document.getElementById('fswEdu').value)   || 0;
     const gridExp   = parseFloat(document.getElementById('fswExp').value)   || 0;
@@ -43,15 +36,10 @@
     const ad5 = parseFloat(document.getElementById('fswSpouseEdu').value)  || 0;
     const gridAdapt = Math.min(10, ad1 + ad2 + ad3 + ad4 + ad5);
 
-    // Language in FSW grid (derived from CRS lang fields)
-    const ls = parseFloat(document.getElementById('l1s').value) || 0;
-    const ll = parseFloat(document.getElementById('l1l').value) || 0;
-    const lr = parseFloat(document.getElementById('l1r').value) || 0;
-    const lw = parseFloat(document.getElementById('l1w').value) || 0;
-    // Average CLB level → FSW grid lang score (simplified: min of 4 skills mapped)
-    const minVal = Math.min(ls, ll, lr, lw);
-    const maxFswLang = crsValToFswLangGrid(minVal);
-    const gridLang = Math.min(28, maxFswLang);
+    // Language on the FSW grid: per ability 4 (CLB 7), 5 (CLB 8), 6 (CLB 9+); second language 4
+    const fswAbility = function (c) { return c >= 9 ? 6 : c === 8 ? 5 : c === 7 ? 4 : 0; };
+    const gridLang1 = clb.reduce(function (a, c) { return a + fswAbility(c); }, 0);
+    const gridLang = gridLang1 + (parseFloat(document.getElementById('fswL2').value) || 0);
 
     const total67 = gridLang + gridEdu + gridExp + gridAge + gridJob + gridAdapt;
 
@@ -70,7 +58,7 @@ const F = CRSCore.formScore(document);
   const canExp = F.cwe, forExp = F.fw, cwePts = F.cwePts;
 
     // FSW 67 grid
-    const fsw = calcFsw67();
+    const fsw = calcFsw67(F.clb);
 
     // Update FSW grid display
     document.getElementById('g-lang').textContent   = fsw.gridLang  + '/28';
@@ -87,7 +75,7 @@ const F = CRSCore.formScore(document);
     let eligHTML = '';
     if (!clbMinOk) {
       eligHTML = '<div class="status-tag tag-red" style="margin-top:8px;">❌ Language below FSW minimum (CLB 7 required in all 4 skills). Use <a href="/ielts-crs-calculator" style="color:var(--red)">CLB Converter</a> to check.</div>';
-    } else if (fsw.gridEdu === 0 || fsw.gridExp === 0 || fsw.gridAge === '') {
+    } else if (fsw.gridEdu === 0 || fsw.gridExp === 0 || document.getElementById('fswAge').value === '') {
       eligHTML = '<div class="status-tag tag-amber" style="margin-top:8px;">⚡ Complete all FSW grid sections to check eligibility.</div>';
     } else if (fsw.total67 >= 67) {
       eligHTML = '<div class="status-tag tag-green" style="margin-top:8px;">✅ Meets FSW 67-point grid requirement (' + fsw.total67 + '/100). You are eligible to enter Express Entry.</div>';

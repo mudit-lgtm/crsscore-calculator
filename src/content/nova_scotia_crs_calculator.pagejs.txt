@@ -15,7 +15,7 @@ var gi = function (id) { var e = g(id); return e ? (parseInt(e.value, 10) || 0) 
       age: g('age').value || '45',
       spouse: isSp,
       edu: gi('education'),
-      clb: [L1, L1, L1, L1],
+      clb: ['clbS','clbL','clbR','clbW'].map(function (id) { var e = g(id); var x = e && e.value !== '' ? parseInt(e.value, 10) : L1; return x || 0; }),
       l2: null,
       cwe: gi('canadaExp'),
       fw: gi('foreignExp'),
