@@ -1,4 +1,4 @@
-import { applyTokens } from "@/lib/draws";
+import { applyTokens, LATEST, catLabel } from "@/lib/draws";
 import { createFileRoute } from "@tanstack/react-router";
 import StaticPage from "@/components/StaticPage";
 import RelatedGuides from "@/components/RelatedGuides";
@@ -9,11 +9,11 @@ export const Route = createFileRoute("/crs-cutoff-scores")({
   head: () => ({
     meta: [
       {
-            "title": "CRS Cutoff Scores 2026 — Latest Draw: 419"
+            "title": `CRS Cutoff Scores ${new Date().getFullYear()} — Latest Draw: ${LATEST.crs}`
       },
       {
             "name": "description",
-            "content": "Latest Express Entry draw #411 cut off at 419 CRS. See every 2026 all-program, CEC, PNP and French cutoff and check if your score clears the bar."
+            "content": `Latest Express Entry draw #${LATEST.draw} (${catLabel(LATEST.category)}, ${LATEST.date}) cut off at ${LATEST.crs} CRS. See every 2026 all-program, CEC, PNP, French and category cutoff and check if your score clears the bar.`
       },
       {
             "name": "keywords",
@@ -33,11 +33,11 @@ export const Route = createFileRoute("/crs-cutoff-scores")({
       },
       {
             "property": "og:title",
-            "content": "CRS Cutoff Scores 2026 — Latest Draw: 419"
+            "content": `CRS Cutoff Scores ${new Date().getFullYear()} — Latest Draw: ${LATEST.crs}`
       },
       {
             "property": "og:description",
-            "content": "Latest Express Entry draw #411 cut off at 419 CRS. See every 2026 all-program, CEC, PNP and French cutoff and check if your score clears the bar."
+            "content": `Latest Express Entry draw #${LATEST.draw} (${catLabel(LATEST.category)}, ${LATEST.date}) cut off at ${LATEST.crs} CRS. See every 2026 all-program, CEC, PNP, French and category cutoff and check if your score clears the bar.`
       },
       {
             "property": "og:url",
@@ -57,11 +57,11 @@ export const Route = createFileRoute("/crs-cutoff-scores")({
       },
       {
             "name": "twitter:title",
-            "content": "CRS Cutoff Scores 2026 — Latest Draw: 419"
+            "content": `CRS Cutoff Scores ${new Date().getFullYear()} — Latest Draw: ${LATEST.crs}`
       },
       {
             "name": "twitter:description",
-            "content": "Latest Express Entry draw #411 cut off at 419 CRS. See every 2026 all-program, CEC, PNP and French cutoff and check if your score clears the bar."
+            "content": `Latest Express Entry draw #${LATEST.draw} (${catLabel(LATEST.category)}, ${LATEST.date}) cut off at ${LATEST.crs} CRS. See every 2026 all-program, CEC, PNP, French and category cutoff and check if your score clears the bar.`
       }
 ],
     links: [

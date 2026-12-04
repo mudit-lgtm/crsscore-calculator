@@ -69,9 +69,9 @@ const F = CRSCore.formScore(document);
   const drawType = getSel('tradeDrawType');
   const drawEl = document.getElementById('fstDrawTag');
   let drawHTML = '';
-  const cutoffs = { trades: 477, allprogram: 505, pnp: 793 };
+  const cutoffs = { trades: {{LATEST_FST}}, allprogram: {{LATEST_ALLPROG}}, pnp: {{LATEST_PNP}} };
   const cutoff = cutoffs[drawType] || 477;
-  const drawNames = { trades: 'Trade Occupations (cutoff ~477)', allprogram: 'All-Program (cutoff ~505)', pnp: 'PNP Draw (cutoff ~793)' };
+  const drawNames = { trades: 'Trade Occupations (latest {{LATEST_FST}})', allprogram: 'All-Program (last draw {{LATEST_ALLPROG}})', pnp: 'PNP Draw (latest {{LATEST_PNP}})' };
 
   if (total >= cutoff + 10) {
     drawHTML = `<div class="fst-tag tag-green" style="margin-top:6px;">🎯 CRS ${total} is competitive for ${drawNames[drawType]} draws. You likely qualify in the next round!</div>`;

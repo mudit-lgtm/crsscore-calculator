@@ -30,8 +30,8 @@ export default function ConsentBar() {
       {!settings ? (
         <div className="crs-consent__row">
           <p>
-            We use cookies for advertising if you allow them. Calculator inputs never leave your browser. Read our{" "}
-            <a href="/privacy-policy">Privacy Policy</a>.
+            Ad cookies only if you allow them; calculator inputs stay in your browser.{" "}
+            <a href="/privacy-policy">Privacy Policy</a>
           </p>
           <div className="crs-consent__btns">
             <button type="button" onClick={() => choose(true)}>Accept</button>

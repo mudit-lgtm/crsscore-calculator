@@ -114,11 +114,11 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <ConsentBar />
       <SiteHeader />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       <SiteFooter />
-      <ConsentBar />
     </QueryClientProvider>
   );
 }

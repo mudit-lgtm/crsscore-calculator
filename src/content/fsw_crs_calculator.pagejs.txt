@@ -105,8 +105,8 @@ const F = CRSCore.formScore(document);
 
     // Draw competitiveness tag
     const drawType = document.getElementById('drawType').value;
-    const cutoffs = { allprogram: 493, stem: 486, french: 393, pnp: 793 };
-    const drawNames = { allprogram: 'All-Program (cutoff ~493)', stem: 'STEM Category (cutoff ~486)', french: 'French Language (cutoff ~393)', pnp: 'PNP Draw (cutoff ~793)' };
+    const cutoffs = { allprogram: {{LATEST_ALLPROG}}, stem: {{LATEST_STEM}}, french: {{LATEST_FRENCH}}, pnp: {{LATEST_PNP}} };
+    const drawNames = { allprogram: 'All-Program (last draw {{LATEST_ALLPROG}})', stem: 'STEM Category (latest {{LATEST_STEM}})', french: 'French Language (latest {{LATEST_FRENCH}})', pnp: 'PNP Draw (latest {{LATEST_PNP}})' };
     const cutoff = cutoffs[drawType] || 493;
     const drawEl = document.getElementById('drawTag');
     let drawHTML = '';

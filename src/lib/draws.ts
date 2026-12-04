@@ -19,6 +19,8 @@ export const DRAWS: Draw[] = [...(data.draws as Draw[])].sort((a, b) =>
   a.date === b.date ? b.draw - a.draw : b.date.localeCompare(a.date),
 );
 export const LATEST = DRAWS[0]!;
+/** Date the draw data file was last refreshed from IRCC (YYYY-MM-DD). */
+export const DRAWS_UPDATED = String((data as { updated?: string }).updated ?? LATEST.date);
 export const CURRENT_YEAR = LAST_UPDATED_ISO.slice(0, 4);
 
 const fmt = (iso: string) =>
@@ -132,6 +134,10 @@ export function applyTokens(html: string): string {
     CUTOFF_SHORT: cutoffShort(),
     CUTOFF_TINY: cutoffTiny(),
     RANGE_STEM: rangeText("stem"),
+    LATEST_STEM: latestOf("stem"),
+    LATEST_PNP: latestOf("pnp"),
+    LATEST_HEALTHCARE: latestOf("healthcare"),
+    LATEST_FST: latestOf("fst"),
   };
   return html.replace(/\{\{([A-Z_]+)\}\}/g, (m, k) => map[k] ?? m);
 }

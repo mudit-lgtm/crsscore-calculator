@@ -106,5 +106,5 @@ export const Route = createFileRoute("/express-entry-draw-results")({
 });
 
 function Page() {
-  return <StaticPage html={pageHtml} js={pageJs} externalScripts={["/js/main.js", "/js/calculator.js"]} />;
+  return <StaticPage html={pageHtml} js={pageJs} />;
 }

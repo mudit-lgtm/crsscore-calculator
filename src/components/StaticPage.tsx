@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
-import { applyTokens } from "@/lib/draws";
+import { applyTokens, DRAWS_UPDATED } from "@/lib/draws";
 import { LAST_UPDATED_LONG, LAST_UPDATED_ISO } from "@/config/lastUpdated";
 import { mountAd } from "@/components/AdSlot";
 import crsCoreSource from "@/content/crs-core.js?raw";
@@ -18,7 +18,7 @@ function addAdAnchors(h: string) {
 function prepare(raw: string) {
   let h = applyTokens(raw);
   if (!h.includes("class=\"last-updated\"")) {
-    h = h.replace(/<\/h1>/i, `</h1><p class="last-updated" style="font-size:.8rem;opacity:.8;margin:6px 0 0">Last updated: <time datetime="${LAST_UPDATED_ISO}">${LAST_UPDATED_LONG}</time></p>`);
+    h = h.replace(/<\/h1>/i, `</h1><p class="last-updated" style="font-size:.8rem;opacity:.8;margin:6px 0 0">Last updated: <time datetime="${LAST_UPDATED_ISO}">${LAST_UPDATED_LONG}</time> · Draw data refreshed <time datetime="${DRAWS_UPDATED}">${new Date(DRAWS_UPDATED + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time></p>`);
   }
   return h;
 }
