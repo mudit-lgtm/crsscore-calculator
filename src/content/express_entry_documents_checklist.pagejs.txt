@@ -1,0 +1,14 @@
+var CK=[
+["Identity and civil status",["Valid passport for you and every family member listed","Birth certificates","Marriage certificate or proof of common-law relationship","Divorce or death certificates, if relevant","Digital photos meeting IRCC specifications"]],
+["Language and education",["Language test results (less than two years old)","Educational Credential Assessment for foreign education","Degrees, diplomas and transcripts"]],
+["Work experience",["Employer reference letters for each job you claimed","Pay slips, tax or contract evidence for the same period","Job offer or LMIA documents, if you claimed points for them","Provincial nomination certificate, if applicable"]],
+["Money and fees",["Proof of funds bank letters (not needed for CEC)","Funds for processing and right of permanent residence fees","Payment receipts after paying IRCC online"]],
+["Checks and medicals",["Police certificates from every country lived in six months or more since age 18","Upfront or post-ITA medical exam","Biometrics appointment confirmation"]]];
+var ckTotal=0;
+function ckUpdate(){var all=document.querySelectorAll(".ck-item"),n=0;for(var i=0;i<all.length;i++){if(all[i].checked)n++;}
+  document.getElementById("ckPct").textContent=(all.length?Math.round(n/all.length*100):0)+"%";
+  document.getElementById("ckCount").textContent=n+" of "+all.length+" items ready";}
+(function(){var h="";CK.forEach(function(g,gi){h+="<div class=\"card\"><h2 class=\"section-title\">"+g[0]+"</h2><ul style=\"list-style:none;padding-left:0\">";
+  g[1].forEach(function(t,ti){var id="ck_"+gi+"_"+ti;h+="<li style=\"margin:8px 0\"><label for=\""+id+"\" style=\"display:flex;gap:10px;align-items:flex-start;cursor:pointer\"><input type=\"checkbox\" class=\"ck-item\" id=\""+id+"\"><span>"+t+"</span></label></li>";});
+  h+="</ul></div>";});
+  var box=document.getElementById("ckLists");box.innerHTML=h;box.addEventListener("change",ckUpdate);ckUpdate();})();

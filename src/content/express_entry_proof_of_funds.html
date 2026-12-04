@@ -1,0 +1,97 @@
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:#f9fafb;color:#1f2937;line-height:1.6}
+.page-hero{background:#d32f2f;color:#fff;padding:48px 16px 40px;text-align:center}
+.page-hero h1{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;margin-bottom:10px}
+.page-hero p{font-size:15px;opacity:.88;max-width:560px;margin:0 auto}
+.breadcrumb{background:#fff;border-bottom:1px solid #e5e7eb;padding:10px 16px;font-size:13px;color:#6b7280}
+.breadcrumb a{color:#d32f2f;text-decoration:none}
+.breadcrumb span{margin:0 6px}
+.container{max-width:900px;margin:0 auto;padding:40px 16px 60px}
+.card{background:#fff;border-radius:10px;border:1px solid #e5e7eb;padding:32px;margin-bottom:24px;box-shadow:0 1px 3px rgba(0,0,0,0.05)}
+.section-title{font-size:1.1rem;font-weight:700;color:#d32f2f;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid #fecaca}
+p{margin-bottom:12px;font-size:15px;color:#374151;line-height:1.75}
+ul,ol{padding-left:20px;margin-bottom:12px}
+li{font-size:15px;color:#374151;line-height:1.8;margin-bottom:4px}
+h3{font-size:1rem;font-weight:700;color:#111;margin:20px 0 8px}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin:24px 0}
+.stat-box{background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:20px;text-align:center}
+.stat-box .num{font-size:2rem;font-weight:800;color:#d32f2f;display:block}
+.stat-box .lbl{font-size:12px;color:#6b7280;margin-top:4px}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin:24px 0}
+.contact-card{background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:24px;text-align:center}
+.contact-card .icon{font-size:28px;margin-bottom:12px}
+.contact-card h4{font-size:14px;font-weight:700;color:#111;margin-bottom:6px}
+.contact-card p{font-size:13px;color:#6b7280;margin:0}
+.contact-card a{color:#d32f2f;text-decoration:none;font-weight:600}
+.form-group{margin-bottom:18px}
+label{display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px}
+input,select,textarea{width:100%;border:1px solid #d1d5db;border-radius:7px;padding:10px 14px;font-size:14px;color:#1f2937;background:#fff;outline:none;transition:border .2s}
+input:focus,select:focus,textarea:focus{border-color:#d32f2f;box-shadow:0 0 0 3px rgba(211,47,47,0.1)}
+textarea{resize:vertical;min-height:130px}
+.btn-red{background:#d32f2f;color:#fff;font-size:14px;font-weight:700;padding:12px 28px;border-radius:8px;border:none;cursor:pointer;width:100%}
+.btn-red:hover{background:#b71c1c}
+.toc{background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:20px 24px;margin-bottom:28px}
+.toc h4{font-size:14px;font-weight:700;color:#d32f2f;margin-bottom:10px}
+.toc ol{padding-left:18px}
+.toc li{font-size:13px;color:#374151;line-height:1.9}
+.toc a{color:#d32f2f;text-decoration:none}
+.last-updated{background:#f3f4f6;border-radius:6px;padding:8px 14px;font-size:12px;color:#6b7280;display:inline-block;margin-bottom:24px}
+@media(max-width:600px){.card{padding:20px}.stat-grid{grid-template-columns:1fr 1fr}}
+</style>
+
+
+
+<style>
+@media(max-width:900px){#crsDesktopNav{display:none !important}#crsHamburger{display:block !important}}
+</style>
+
+
+<style>
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.result-box{background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:20px;margin-top:18px;display:none}
+.result-box.show{display:block}
+.result-box .big{font-size:2.2rem;font-weight:800;color:#d32f2f;line-height:1.1}
+table.data{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:14px;background:#fff}
+table.data th,table.data td{border:1px solid #e5e7eb;padding:8px 10px;text-align:left}
+table.data th{background:#fef2f2;color:#7f1d1d}
+.note{background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:12px 16px;font-size:14px;margin:14px 0;color:#78350f}
+.faq-item{border-top:1px solid #e5e7eb;padding:12px 0}
+.faq-item h3{margin:0 0 6px}
+.src{font-size:13px;color:#6b7280}
+.src a{color:#d32f2f}
+.row-btn{background:#fff;color:#d32f2f;border:1px solid #d32f2f;border-radius:6px;padding:6px 12px;font-weight:600;cursor:pointer;font-size:13px;width:auto}
+</style>
+<div class="page-hero"><h1>Express Entry Proof of Funds 2026: Amounts & Calculator</h1><p>Settlement funds by family size, exemptions and what counts as acceptable proof</p></div>
+<div class="breadcrumb" style="max-width:900px;margin:0 auto;padding:10px 16px"><a href="/">Home</a><span>›</span> Proof of Funds</div>
+<div class="container">
+
+<div class="card"><h2 class="section-title">Express Entry proof of funds calculator</h2>
+<p>If you are applying through the Federal Skilled Worker or Federal Skilled Trades program, IRCC asks you to show that you have enough settlement money to support your family when you arrive. The amount depends only on your family size. Choose your family size to see the minimum, and optionally enter the funds you have to see the gap.</p>
+<div class="calc-grid">
+<div class="form-group"><label for="famSize">Family size (you, your partner and dependent children)</label><select id="famSize"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8 or more</option></select></div>
+<div class="form-group" id="extraWrap" style="display:none"><label for="famExtra">Total number of family members</label><input id="famExtra" type="number" min="8" step="1" value="8"></div>
+<div class="form-group"><label for="myFunds">Funds you can show, in CAD (optional)</label><input id="myFunds" type="number" min="0" step="100" placeholder="e.g. 20000"></div>
+</div>
+<button class="btn-red" type="button" id="pofBtn">Check proof of funds</button>
+<div class="result-box" id="pofResult" aria-live="polite"><div class="big" id="pofAmount">—</div><div class="src">Minimum settlement funds required</div><p id="pofMsg" style="margin-top:12px"></p></div></div>
+
+<div class="card"><h2 class="section-title">Minimum funds by family size</h2>
+<table class="data"><thead><tr><th>Family members</th><th>Funds required (CAD)</th></tr></thead><tbody>
+<tr><td>1</td><td>$15,263</td></tr><tr><td>2</td><td>$19,001</td></tr><tr><td>3</td><td>$23,360</td></tr><tr><td>4</td><td>$28,362</td></tr><tr><td>5</td><td>$32,168</td></tr><tr><td>6</td><td>$36,280</td></tr><tr><td>7</td><td>$40,392</td></tr><tr><td>Each additional member</td><td>+$4,112</td></tr></tbody></table>
+<p class="src">Source: IRCC, <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/proof-funds.html" target="_blank" rel="noopener noreferrer">Proof of funds</a>. The table on IRCC’s page is marked as updated on 7 July 2025. IRCC revises these amounts every year based on 50% of the low-income cut-off, so check the live page before you submit.</p></div>
+
+<div class="card"><h2 class="section-title">Who does not need to show proof of funds?</h2>
+<p>You do not have to show proof of funds if you are applying under the Canadian Experience Class, or if you are already authorized to work in Canada and have a valid job offer. You must still upload a short letter explaining which exemption applies. Everyone else applying through the Federal Skilled Worker or Federal Skilled Trades program needs the full amount for their family size.</p>
+<h3>Who counts toward your family size?</h3>
+<p>Count yourself, your spouse or common-law partner (even if they are not coming to Canada) and each of your dependent children, whether or not they are coming with you. Your children’s other parent is counted too if they are not a Canadian citizen or permanent resident coming with you. When in doubt, use the larger number: asking for too little is a more common reason files are refused than asking for too much.</p></div>
+
+<div class="card"><h2 class="section-title">What counts as acceptable proof</h2>
+<ul><li><strong>Official bank letters</strong> on the institution’s letterhead that include the bank’s contact details, your name, any outstanding debts, and for each account the account number, date opened, current balance and the average balance for the past six months.</li>
+<li><strong>Funds you can access.</strong> The money must be legally available to you and transferable to Canada. Joint accounts with your spouse are normally fine; an account in your spouse’s name only may be accepted if you can show you have access to it.</li>
+<li><strong>Not accepted:</strong> equity in your home or other property, borrowed money or gifts that must be repaid, and funds you cannot withdraw freely.</li></ul>
+<p>Keep the funds in your account from the time you enter the pool until you land. Large unexplained deposits shortly before you apply can lead to requests for more evidence, so keep records of where the money came from. For the rest of your application see the <a href="/express-entry-documents-checklist">Express Entry documents checklist</a> and the <a href="/canada-pr-fees-calculator">PR fees calculator</a>.</p></div>
+
+<div class="card"><h2 class="section-title">Frequently asked questions</h2><div class="faq-item"><h3>How much money do I need for Express Entry?</h3><p>For one person IRCC lists $15,263, for two $19,001, for three $23,360 and for four $28,362, with additional amounts for larger families. These figures were last updated on IRCC’s page on 7 July 2025.</p></div><div class="faq-item"><h3>Do Canadian Experience Class applicants need proof of funds?</h3><p>No. CEC applicants are exempt, as are candidates who are authorized to work in Canada and hold a valid job offer. You still upload a letter explaining which exemption you rely on.</p></div><div class="faq-item"><h3>Can I use a loan or my house to show funds?</h3><p>No. Borrowed money and home equity do not count. The funds must be your own and available to you.</p></div><div class="faq-item"><h3>Do I count my spouse if they are not coming to Canada?</h3><p>Yes. Your family size includes your spouse or common-law partner and all dependent children whether or not they are accompanying you.</p></div><div class="faq-item"><h3>Do the amounts change every year?</h3><p>IRCC says it updates the amounts annually using 50% of the low-income cut-off. Always confirm the current table on canada.ca before you submit.</p></div></div>
+<div class="card"><h2 class="section-title">About this page</h2><p>This tool gives an estimate for planning only. It is not legal or immigration advice and is not affiliated with IRCC or the Government of Canada. Always confirm figures on <a href="https://www.canada.ca/en/immigration-refugees-citizenship.html" target="_blank" rel="noopener noreferrer">canada.ca</a> before you act.</p><p>Content is written and checked by the CRS Score Calculator editorial team against official IRCC pages (see our <a href="/editorial-policy">editorial policy</a>). Found a mistake? <a href="/contact">Tell us</a> and we will correct it.</p></div>
+</div>

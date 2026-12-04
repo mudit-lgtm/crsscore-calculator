@@ -1,0 +1,16 @@
+function cpParse(v){if(!v)return null;var p=v.split("-");return Date.UTC(+p[0],+p[1]-1,+p[2]);}
+function cpCalc(){
+  var L=cpParse(document.getElementById("cpLanding").value),A=cpParse(document.getElementById("cpApply").value);
+  if(L===null||A===null||A<=L){alert("Please enter a landing date and a later application date.");return;}
+  var DAY=86400000,total=Math.floor((A-L)/DAY);
+  var away=Math.max(0,parseInt(document.getElementById("cpAway").value,10)||0);
+  var pre=Math.max(0,parseInt(document.getElementById("cpPre").value,10)||0);
+  var inCan=Math.max(0,total-away),credit=Math.min(365,Math.floor(pre/2)),sum=inCan+credit;
+  document.getElementById("cpDays").textContent=sum.toLocaleString("en-CA");
+  var msg="You were a PR for about "+total+" days, with "+inCan+" days in Canada plus "+credit+" pre-PR credit days.";
+  if(sum>=1095){msg+=" That is at or above 1,095, so on these numbers you meet the physical presence test. Check that the days fall inside the five-year window and that your travel records match.";}
+  else{var need=1095-sum,e=new Date(A+need*DAY);msg+=" You need about "+need+" more days. If you stay in Canada, the earliest date would be around "+e.toISOString().slice(0,10)+".";}
+  document.getElementById("cpMsg").textContent=msg;
+  document.getElementById("cpResult").className="result-box show";
+}
+document.getElementById("cpBtn").addEventListener("click",cpCalc);

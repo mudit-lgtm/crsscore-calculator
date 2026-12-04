@@ -210,7 +210,9 @@
     var lmi = { work: 0, offer: 0, cweLength: cweLen, highWage: 0, total: 0 };
     if (isNew) lmi = labourMarket({ cwe: i.cwe, spouse: sp, hwMonths12: i.hwMonths12, hwTier: i.hwTier, offerTier: i.offerTier });
 
-    var total = Math.min(A + B + C + D + lmi.total, 1200);
+    // Old rules: 1,200 maximum. From 3 Nov 2026 IRCC's section maximums add up to 1,270
+    // (570 core single / 530 + 40 with spouse, 100 transferability, 600 additional).
+    var total = Math.min(A + B + C + D + lmi.total, rules === "new" ? 1270 : 1200);
     return {
       rules: rules,
       total: total,
@@ -318,6 +320,7 @@
 
   return {
     clbFromTestForm: clbFromTestForm,
+    CONVERSION: { ielts: IELTS, tef: TEF, tcf: TCF },
     formScore: formScore,
     RULE_CHANGE_DATE: RULE_CHANGE_DATE,
     defaultRules: defaultRules,

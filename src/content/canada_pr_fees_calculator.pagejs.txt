@@ -1,0 +1,15 @@
+function feeFmt(n){return "$"+n.toLocaleString("en-CA");}
+function feeCalc(){
+  var sp=parseInt(document.getElementById("feePartner").value,10)||0;
+  var kids=Math.max(0,Math.min(10,parseInt(document.getElementById("feeKids").value,10)||0));
+  var rp=document.getElementById("feeRprf").value==="1";
+  var other=Math.max(0,parseFloat(document.getElementById("feeOther").value)||0);
+  var adults=1+sp,people=adults+kids;
+  var proc=adults*990,kidFee=kids*270,rprf=rp?adults*600:0,bio=Math.min(170,people*85);
+  var total=proc+kidFee+rprf+bio+other;
+  var r=[["Processing fees ("+adults+" adult"+(adults>1?"s":"")+" x $990)",proc],["Dependent children ("+kids+" x $270)",kidFee],["Right of permanent residence fee"+(rp?" ("+adults+" x $600)":" (paid later: "+feeFmt(adults*600)+")"),rprf],["Biometrics (max $170 per family)",bio],["Your other estimated costs",other]];
+  document.getElementById("feeRows").innerHTML=r.map(function(x){return "<tr><td>"+x[0]+"</td><td>"+feeFmt(x[1])+"</td></tr>";}).join("");
+  document.getElementById("feeTotal").textContent=feeFmt(total);
+  document.getElementById("feeResult").className="result-box show";
+}
+document.getElementById("feeBtn").addEventListener("click",feeCalc);

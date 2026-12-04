@@ -34,6 +34,12 @@ const COLUMNS: { title: string; links: [string, string][] }[] = [
       ["/express-entry-draw-results", "Draw Results"],
       ["/crs-cutoff-scores", "Cutoff Scores"],
       ["/express-entry-reforms-2026", "Express Entry Changes 2026"],
+      ["/clb-calculator", "CLB Calculator"],
+      ["/express-entry-language-tests", "Language Tests Compared"],
+      ["/express-entry-proof-of-funds", "Proof of Funds"],
+      ["/canada-pr-fees-calculator", "PR Fees Calculator"],
+      ["/express-entry-documents-checklist", "Documents Checklist"],
+      ["/canadian-citizenship-physical-presence-calculator", "Citizenship Days Calculator"],
     ],
   },
   {

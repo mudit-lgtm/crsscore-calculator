@@ -15,7 +15,10 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AlbertaCrsCalculatorRouteImport } from './routes/alberta-crs-calculator'
 import { Route as BcCrsCalculatorRouteImport } from './routes/bc-crs-calculator'
 import { Route as CanadaExpressEntryEligibilityRouteImport } from './routes/canada-express-entry-eligibility'
+import { Route as CanadaPrFeesCalculatorRouteImport } from './routes/canada-pr-fees-calculator'
+import { Route as CanadianCitizenshipPhysicalPresenceCalculatorRouteImport } from './routes/canadian-citizenship-physical-presence-calculator'
 import { Route as CecCrsCalculatorRouteImport } from './routes/cec-crs-calculator'
+import { Route as ClbCalculatorRouteImport } from './routes/clb-calculator'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CookiePolicyRouteImport } from './routes/cookie-policy'
 import { Route as CrsCutoffScoresRouteImport } from './routes/crs-cutoff-scores'
@@ -23,7 +26,10 @@ import { Route as CrsScoreForCanadaPrRouteImport } from './routes/crs-score-for-
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as EditorialPolicyRouteImport } from './routes/editorial-policy'
 import { Route as ExpressEntryCrsCalculatorRouteImport } from './routes/express-entry-crs-calculator'
+import { Route as ExpressEntryDocumentsChecklistRouteImport } from './routes/express-entry-documents-checklist'
 import { Route as ExpressEntryDrawResultsRouteImport } from './routes/express-entry-draw-results'
+import { Route as ExpressEntryLanguageTestsRouteImport } from './routes/express-entry-language-tests'
+import { Route as ExpressEntryProofOfFundsRouteImport } from './routes/express-entry-proof-of-funds'
 import { Route as ExpressEntryReforms2026RouteImport } from './routes/express-entry-reforms-2026'
 import { Route as FstCrsCalculatorRouteImport } from './routes/fst-crs-calculator'
 import { Route as FswCrsCalculatorRouteImport } from './routes/fsw-crs-calculator'
@@ -81,9 +87,25 @@ const CanadaExpressEntryEligibilityRoute =
     path: '/canada-express-entry-eligibility',
     getParentRoute: () => rootRouteImport,
   } as any)
+const CanadaPrFeesCalculatorRoute = CanadaPrFeesCalculatorRouteImport.update({
+  id: '/canada-pr-fees-calculator',
+  path: '/canada-pr-fees-calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CanadianCitizenshipPhysicalPresenceCalculatorRoute =
+  CanadianCitizenshipPhysicalPresenceCalculatorRouteImport.update({
+    id: '/canadian-citizenship-physical-presence-calculator',
+    path: '/canadian-citizenship-physical-presence-calculator',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const CecCrsCalculatorRoute = CecCrsCalculatorRouteImport.update({
   id: '/cec-crs-calculator',
   path: '/cec-crs-calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClbCalculatorRoute = ClbCalculatorRouteImport.update({
+  id: '/clb-calculator',
+  path: '/clb-calculator',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -122,11 +144,29 @@ const ExpressEntryCrsCalculatorRoute =
     path: '/express-entry-crs-calculator',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ExpressEntryDocumentsChecklistRoute =
+  ExpressEntryDocumentsChecklistRouteImport.update({
+    id: '/express-entry-documents-checklist',
+    path: '/express-entry-documents-checklist',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ExpressEntryDrawResultsRoute = ExpressEntryDrawResultsRouteImport.update({
   id: '/express-entry-draw-results',
   path: '/express-entry-draw-results',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExpressEntryLanguageTestsRoute =
+  ExpressEntryLanguageTestsRouteImport.update({
+    id: '/express-entry-language-tests',
+    path: '/express-entry-language-tests',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ExpressEntryProofOfFundsRoute =
+  ExpressEntryProofOfFundsRouteImport.update({
+    id: '/express-entry-proof-of-funds',
+    path: '/express-entry-proof-of-funds',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ExpressEntryReforms2026Route = ExpressEntryReforms2026RouteImport.update({
   id: '/express-entry-reforms-2026',
   path: '/express-entry-reforms-2026',
@@ -263,7 +303,10 @@ export interface FileRoutesByFullPath {
   '/alberta-crs-calculator': typeof AlbertaCrsCalculatorRoute
   '/bc-crs-calculator': typeof BcCrsCalculatorRoute
   '/canada-express-entry-eligibility': typeof CanadaExpressEntryEligibilityRoute
+  '/canada-pr-fees-calculator': typeof CanadaPrFeesCalculatorRoute
+  '/canadian-citizenship-physical-presence-calculator': typeof CanadianCitizenshipPhysicalPresenceCalculatorRoute
   '/cec-crs-calculator': typeof CecCrsCalculatorRoute
+  '/clb-calculator': typeof ClbCalculatorRoute
   '/contact': typeof ContactRoute
   '/cookie-policy': typeof CookiePolicyRoute
   '/crs-cutoff-scores': typeof CrsCutoffScoresRoute
@@ -271,7 +314,10 @@ export interface FileRoutesByFullPath {
   '/disclaimer': typeof DisclaimerRoute
   '/editorial-policy': typeof EditorialPolicyRoute
   '/express-entry-crs-calculator': typeof ExpressEntryCrsCalculatorRoute
+  '/express-entry-documents-checklist': typeof ExpressEntryDocumentsChecklistRoute
   '/express-entry-draw-results': typeof ExpressEntryDrawResultsRoute
+  '/express-entry-language-tests': typeof ExpressEntryLanguageTestsRoute
+  '/express-entry-proof-of-funds': typeof ExpressEntryProofOfFundsRoute
   '/express-entry-reforms-2026': typeof ExpressEntryReforms2026Route
   '/fst-crs-calculator': typeof FstCrsCalculatorRoute
   '/fsw-crs-calculator': typeof FswCrsCalculatorRoute
@@ -305,7 +351,10 @@ export interface FileRoutesByTo {
   '/alberta-crs-calculator': typeof AlbertaCrsCalculatorRoute
   '/bc-crs-calculator': typeof BcCrsCalculatorRoute
   '/canada-express-entry-eligibility': typeof CanadaExpressEntryEligibilityRoute
+  '/canada-pr-fees-calculator': typeof CanadaPrFeesCalculatorRoute
+  '/canadian-citizenship-physical-presence-calculator': typeof CanadianCitizenshipPhysicalPresenceCalculatorRoute
   '/cec-crs-calculator': typeof CecCrsCalculatorRoute
+  '/clb-calculator': typeof ClbCalculatorRoute
   '/contact': typeof ContactRoute
   '/cookie-policy': typeof CookiePolicyRoute
   '/crs-cutoff-scores': typeof CrsCutoffScoresRoute
@@ -313,7 +362,10 @@ export interface FileRoutesByTo {
   '/disclaimer': typeof DisclaimerRoute
   '/editorial-policy': typeof EditorialPolicyRoute
   '/express-entry-crs-calculator': typeof ExpressEntryCrsCalculatorRoute
+  '/express-entry-documents-checklist': typeof ExpressEntryDocumentsChecklistRoute
   '/express-entry-draw-results': typeof ExpressEntryDrawResultsRoute
+  '/express-entry-language-tests': typeof ExpressEntryLanguageTestsRoute
+  '/express-entry-proof-of-funds': typeof ExpressEntryProofOfFundsRoute
   '/express-entry-reforms-2026': typeof ExpressEntryReforms2026Route
   '/fst-crs-calculator': typeof FstCrsCalculatorRoute
   '/fsw-crs-calculator': typeof FswCrsCalculatorRoute
@@ -348,7 +400,10 @@ export interface FileRoutesById {
   '/alberta-crs-calculator': typeof AlbertaCrsCalculatorRoute
   '/bc-crs-calculator': typeof BcCrsCalculatorRoute
   '/canada-express-entry-eligibility': typeof CanadaExpressEntryEligibilityRoute
+  '/canada-pr-fees-calculator': typeof CanadaPrFeesCalculatorRoute
+  '/canadian-citizenship-physical-presence-calculator': typeof CanadianCitizenshipPhysicalPresenceCalculatorRoute
   '/cec-crs-calculator': typeof CecCrsCalculatorRoute
+  '/clb-calculator': typeof ClbCalculatorRoute
   '/contact': typeof ContactRoute
   '/cookie-policy': typeof CookiePolicyRoute
   '/crs-cutoff-scores': typeof CrsCutoffScoresRoute
@@ -356,7 +411,10 @@ export interface FileRoutesById {
   '/disclaimer': typeof DisclaimerRoute
   '/editorial-policy': typeof EditorialPolicyRoute
   '/express-entry-crs-calculator': typeof ExpressEntryCrsCalculatorRoute
+  '/express-entry-documents-checklist': typeof ExpressEntryDocumentsChecklistRoute
   '/express-entry-draw-results': typeof ExpressEntryDrawResultsRoute
+  '/express-entry-language-tests': typeof ExpressEntryLanguageTestsRoute
+  '/express-entry-proof-of-funds': typeof ExpressEntryProofOfFundsRoute
   '/express-entry-reforms-2026': typeof ExpressEntryReforms2026Route
   '/fst-crs-calculator': typeof FstCrsCalculatorRoute
   '/fsw-crs-calculator': typeof FswCrsCalculatorRoute
@@ -392,7 +450,10 @@ export interface FileRouteTypes {
     | '/alberta-crs-calculator'
     | '/bc-crs-calculator'
     | '/canada-express-entry-eligibility'
+    | '/canada-pr-fees-calculator'
+    | '/canadian-citizenship-physical-presence-calculator'
     | '/cec-crs-calculator'
+    | '/clb-calculator'
     | '/contact'
     | '/cookie-policy'
     | '/crs-cutoff-scores'
@@ -400,7 +461,10 @@ export interface FileRouteTypes {
     | '/disclaimer'
     | '/editorial-policy'
     | '/express-entry-crs-calculator'
+    | '/express-entry-documents-checklist'
     | '/express-entry-draw-results'
+    | '/express-entry-language-tests'
+    | '/express-entry-proof-of-funds'
     | '/express-entry-reforms-2026'
     | '/fst-crs-calculator'
     | '/fsw-crs-calculator'
@@ -434,7 +498,10 @@ export interface FileRouteTypes {
     | '/alberta-crs-calculator'
     | '/bc-crs-calculator'
     | '/canada-express-entry-eligibility'
+    | '/canada-pr-fees-calculator'
+    | '/canadian-citizenship-physical-presence-calculator'
     | '/cec-crs-calculator'
+    | '/clb-calculator'
     | '/contact'
     | '/cookie-policy'
     | '/crs-cutoff-scores'
@@ -442,7 +509,10 @@ export interface FileRouteTypes {
     | '/disclaimer'
     | '/editorial-policy'
     | '/express-entry-crs-calculator'
+    | '/express-entry-documents-checklist'
     | '/express-entry-draw-results'
+    | '/express-entry-language-tests'
+    | '/express-entry-proof-of-funds'
     | '/express-entry-reforms-2026'
     | '/fst-crs-calculator'
     | '/fsw-crs-calculator'
@@ -476,7 +546,10 @@ export interface FileRouteTypes {
     | '/alberta-crs-calculator'
     | '/bc-crs-calculator'
     | '/canada-express-entry-eligibility'
+    | '/canada-pr-fees-calculator'
+    | '/canadian-citizenship-physical-presence-calculator'
     | '/cec-crs-calculator'
+    | '/clb-calculator'
     | '/contact'
     | '/cookie-policy'
     | '/crs-cutoff-scores'
@@ -484,7 +557,10 @@ export interface FileRouteTypes {
     | '/disclaimer'
     | '/editorial-policy'
     | '/express-entry-crs-calculator'
+    | '/express-entry-documents-checklist'
     | '/express-entry-draw-results'
+    | '/express-entry-language-tests'
+    | '/express-entry-proof-of-funds'
     | '/express-entry-reforms-2026'
     | '/fst-crs-calculator'
     | '/fsw-crs-calculator'
@@ -519,7 +595,10 @@ export interface RootRouteChildren {
   AlbertaCrsCalculatorRoute: typeof AlbertaCrsCalculatorRoute
   BcCrsCalculatorRoute: typeof BcCrsCalculatorRoute
   CanadaExpressEntryEligibilityRoute: typeof CanadaExpressEntryEligibilityRoute
+  CanadaPrFeesCalculatorRoute: typeof CanadaPrFeesCalculatorRoute
+  CanadianCitizenshipPhysicalPresenceCalculatorRoute: typeof CanadianCitizenshipPhysicalPresenceCalculatorRoute
   CecCrsCalculatorRoute: typeof CecCrsCalculatorRoute
+  ClbCalculatorRoute: typeof ClbCalculatorRoute
   ContactRoute: typeof ContactRoute
   CookiePolicyRoute: typeof CookiePolicyRoute
   CrsCutoffScoresRoute: typeof CrsCutoffScoresRoute
@@ -527,7 +606,10 @@ export interface RootRouteChildren {
   DisclaimerRoute: typeof DisclaimerRoute
   EditorialPolicyRoute: typeof EditorialPolicyRoute
   ExpressEntryCrsCalculatorRoute: typeof ExpressEntryCrsCalculatorRoute
+  ExpressEntryDocumentsChecklistRoute: typeof ExpressEntryDocumentsChecklistRoute
   ExpressEntryDrawResultsRoute: typeof ExpressEntryDrawResultsRoute
+  ExpressEntryLanguageTestsRoute: typeof ExpressEntryLanguageTestsRoute
+  ExpressEntryProofOfFundsRoute: typeof ExpressEntryProofOfFundsRoute
   ExpressEntryReforms2026Route: typeof ExpressEntryReforms2026Route
   FstCrsCalculatorRoute: typeof FstCrsCalculatorRoute
   FswCrsCalculatorRoute: typeof FswCrsCalculatorRoute
@@ -599,11 +681,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CanadaExpressEntryEligibilityRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/canada-pr-fees-calculator': {
+      id: '/canada-pr-fees-calculator'
+      path: '/canada-pr-fees-calculator'
+      fullPath: '/canada-pr-fees-calculator'
+      preLoaderRoute: typeof CanadaPrFeesCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/canadian-citizenship-physical-presence-calculator': {
+      id: '/canadian-citizenship-physical-presence-calculator'
+      path: '/canadian-citizenship-physical-presence-calculator'
+      fullPath: '/canadian-citizenship-physical-presence-calculator'
+      preLoaderRoute: typeof CanadianCitizenshipPhysicalPresenceCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cec-crs-calculator': {
       id: '/cec-crs-calculator'
       path: '/cec-crs-calculator'
       fullPath: '/cec-crs-calculator'
       preLoaderRoute: typeof CecCrsCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clb-calculator': {
+      id: '/clb-calculator'
+      path: '/clb-calculator'
+      fullPath: '/clb-calculator'
+      preLoaderRoute: typeof ClbCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -655,11 +758,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExpressEntryCrsCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/express-entry-documents-checklist': {
+      id: '/express-entry-documents-checklist'
+      path: '/express-entry-documents-checklist'
+      fullPath: '/express-entry-documents-checklist'
+      preLoaderRoute: typeof ExpressEntryDocumentsChecklistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/express-entry-draw-results': {
       id: '/express-entry-draw-results'
       path: '/express-entry-draw-results'
       fullPath: '/express-entry-draw-results'
       preLoaderRoute: typeof ExpressEntryDrawResultsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/express-entry-language-tests': {
+      id: '/express-entry-language-tests'
+      path: '/express-entry-language-tests'
+      fullPath: '/express-entry-language-tests'
+      preLoaderRoute: typeof ExpressEntryLanguageTestsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/express-entry-proof-of-funds': {
+      id: '/express-entry-proof-of-funds'
+      path: '/express-entry-proof-of-funds'
+      fullPath: '/express-entry-proof-of-funds'
+      preLoaderRoute: typeof ExpressEntryProofOfFundsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/express-entry-reforms-2026': {
@@ -847,7 +971,11 @@ const rootRouteChildren: RootRouteChildren = {
   AlbertaCrsCalculatorRoute: AlbertaCrsCalculatorRoute,
   BcCrsCalculatorRoute: BcCrsCalculatorRoute,
   CanadaExpressEntryEligibilityRoute: CanadaExpressEntryEligibilityRoute,
+  CanadaPrFeesCalculatorRoute: CanadaPrFeesCalculatorRoute,
+  CanadianCitizenshipPhysicalPresenceCalculatorRoute:
+    CanadianCitizenshipPhysicalPresenceCalculatorRoute,
   CecCrsCalculatorRoute: CecCrsCalculatorRoute,
+  ClbCalculatorRoute: ClbCalculatorRoute,
   ContactRoute: ContactRoute,
   CookiePolicyRoute: CookiePolicyRoute,
   CrsCutoffScoresRoute: CrsCutoffScoresRoute,
@@ -855,7 +983,10 @@ const rootRouteChildren: RootRouteChildren = {
   DisclaimerRoute: DisclaimerRoute,
   EditorialPolicyRoute: EditorialPolicyRoute,
   ExpressEntryCrsCalculatorRoute: ExpressEntryCrsCalculatorRoute,
+  ExpressEntryDocumentsChecklistRoute: ExpressEntryDocumentsChecklistRoute,
   ExpressEntryDrawResultsRoute: ExpressEntryDrawResultsRoute,
+  ExpressEntryLanguageTestsRoute: ExpressEntryLanguageTestsRoute,
+  ExpressEntryProofOfFundsRoute: ExpressEntryProofOfFundsRoute,
   ExpressEntryReforms2026Route: ExpressEntryReforms2026Route,
   FstCrsCalculatorRoute: FstCrsCalculatorRoute,
   FswCrsCalculatorRoute: FswCrsCalculatorRoute,

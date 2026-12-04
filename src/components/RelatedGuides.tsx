@@ -18,6 +18,12 @@ const LABELS: Record<string, string> = {
   "/blog/express-entry-cutoff-history": "Express Entry Cutoff History",
   "/express-entry-reforms-2026": "Express Entry Changes November 2026",
   "/how-to-improve-crs-score": "How to Improve Your CRS Score (guide)",
+  "/clb-calculator": "CLB Calculator (IELTS, CELPIP, TEF, TCF)",
+  "/express-entry-language-tests": "IELTS vs CELPIP vs PTE vs TEF vs TCF",
+  "/express-entry-proof-of-funds": "Express Entry Proof of Funds",
+  "/canada-pr-fees-calculator": "Canada PR Fees Calculator",
+  "/express-entry-documents-checklist": "Express Entry Documents Checklist",
+  "/canadian-citizenship-physical-presence-calculator": "Citizenship Physical Presence Calculator",
 };
 
 /** Bidirectional related-page pairs. Each pair is wired both ways at build time. */
@@ -57,6 +63,22 @@ const PAIRS: [string, string][] = [
   ["/express-entry-reforms-2026", "/how-crs-is-calculated"],
   ["/express-entry-reforms-2026", "/crs-cutoff-scores"],
   ["/express-entry-reforms-2026", "/how-to-improve-crs-score"],
+
+  // New tools and guides
+  ["/clb-calculator", "/ielts-crs-calculator"],
+  ["/clb-calculator", "/"],
+  ["/clb-calculator", "/express-entry-language-tests"],
+  ["/express-entry-language-tests", "/how-to-improve-crs-score"],
+  ["/express-entry-language-tests", "/crs-cutoff-scores"],
+  ["/express-entry-proof-of-funds", "/express-entry-documents-checklist"],
+  ["/express-entry-proof-of-funds", "/canada-pr-fees-calculator"],
+  ["/express-entry-proof-of-funds", "/fsw-crs-calculator"],
+  ["/canada-pr-fees-calculator", "/express-entry-documents-checklist"],
+  ["/canada-pr-fees-calculator", "/express-entry-crs-calculator"],
+  ["/express-entry-documents-checklist", "/canada-express-entry-eligibility"],
+  ["/canadian-citizenship-physical-presence-calculator", "/canada-express-entry-eligibility"],
+  ["/canadian-citizenship-physical-presence-calculator", "/clb-calculator"],
+  ["/canadian-citizenship-physical-presence-calculator", "/crs-score-for-canada-pr"],
 ];
 
 

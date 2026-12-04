@@ -1,0 +1,37 @@
+var SK=[["speaking","Speaking","sSpeaking"],["listening","Listening","sListening"],["reading","Reading","sReading"],["writing","Writing","sWriting"]];
+var HINTS={ielts:"IELTS General Training band scores, for example 7.5. Use the General Training module only.",celpip:"CELPIP-General levels from 1 to 12, whole numbers.",tef:"TEF Canada scores. Speaking and writing are scored out of 450; listening out of 360; reading out of 300.",tcf:"TCF Canada scores. Listening and reading are scored out of 699; speaking and writing out of 20."};
+function updateHint(){var t=document.getElementById("test").value;document.getElementById("testHint").textContent=HINTS[t]||"";}
+function clbConvert(){
+  var t=document.getElementById("test").value,rows="",lv=[],ok=true;
+  SK.forEach(function(s){
+    var raw=document.getElementById(s[2]).value;
+    if(raw===""){ok=false;return;}
+    var v=parseFloat(raw);var c=CRSCore.testToClb(t,s[0],v);lv.push(c);
+    var p=c<4?0:CRSCore.l1Ability(c,false),pm=c<4?0:CRSCore.l1Ability(c,true),p2=c<4?0:CRSCore.l2Ability(c);
+    rows+="<tr><td>"+s[1]+"</td><td>"+raw+"</td><td>"+(c<4?"Below level 4":(t==="tef"||t==="tcf"?"NCLC ":"CLB ")+c)+"</td><td>"+p+"</td><td>"+pm+"</td><td>"+p2+"</td></tr>";
+  });
+  if(!ok){alert("Please enter all four scores.");return;}
+  var sum=function(f){return lv.reduce(function(a,c){return a+(c<4?0:f(c));},0);};
+  var min=Math.min.apply(null,lv);
+  document.getElementById("clbRows").innerHTML=rows;
+  document.getElementById("clbLowest").textContent=min<4?"Below level 4":(t==="tef"||t==="tcf"?"NCLC ":"CLB ")+min;
+  document.getElementById("clbTotalS").textContent=sum(function(c){return CRSCore.l1Ability(c,false);});
+  document.getElementById("clbTotalM").textContent=sum(function(c){return CRSCore.l1Ability(c,true);});
+  document.getElementById("clbTotal2").textContent=Math.min(24,sum(function(c){return CRSCore.l2Ability(c);}));
+  var spk=lv[0],lis=lv[1],rd=lv[2],wr=lv[3];
+  var fst=spk>=5&&lis>=5&&rd>=4&&wr>=4;
+  var li=function(n,y){return "<li>"+n+": <strong>"+(y?"language minimum met":"language minimum not met")+"</strong></li>";};
+  document.getElementById("clbPrograms").innerHTML="<ul>"+li("Federal Skilled Worker (CLB 7)",min>=7)+li("CEC, TEER 0 or 1 work (CLB 7)",min>=7)+li("CEC, TEER 2 or 3 work (CLB 5)",min>=5)+li("Federal Skilled Trades (5/5/4/4)",fst)+"</ul><p class=\"src\">Language is only one part of eligibility. Work experience, education and funds are checked separately.</p>";
+  document.getElementById("clbResult").className="result-box show";
+}
+function drawTable(id,tb,fmt){
+  var skills=["speaking","listening","reading","writing"],h="<div style=\"overflow-x:auto\"><table class=\"data\"><thead><tr><th>Level</th>";
+  skills.forEach(function(s){h+="<th>"+s.charAt(0).toUpperCase()+s.slice(1)+"</th>";});h+="</tr></thead><tbody>";
+  for(var i=0;i<tb.speaking.length;i++){var L=tb.speaking[i][0];h+="<tr><td>"+(L===10?"10 or higher":L)+"</td>";
+    skills.forEach(function(s){var row=tb[s].filter(function(r){return r[0]===L;})[0];h+="<td>"+(row?fmt(row[1]):"")+"</td>";});h+="</tr>";}
+  document.getElementById(id).innerHTML=h+"</tbody></table></div>";
+}
+document.getElementById("clbBtn").addEventListener("click",clbConvert);
+document.getElementById("test").addEventListener("change",updateHint);
+updateHint();
+(function(){var c=CRSCore.CONVERSION;if(!c)return;drawTable("tblIelts",c.ielts,function(v){return v.toFixed(1);});drawTable("tblTef",c.tef,String);drawTable("tblTcf",c.tcf,String);})();

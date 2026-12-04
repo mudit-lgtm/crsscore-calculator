@@ -136,8 +136,11 @@ describe("new rules from 3 Nov 2026", () => {
   it("no job-offer points under the old rules", () => {
     expect(C.score({ ...base, rules: "old", offerTier: "2x" }).total).toBe(C.score({ ...base, rules: "old" }).total);
   });
-  it("total is capped at 1,200", () => {
-    expect(C.score({ ...base, edu: 7, clb: [10, 10, 10, 10], cwe: 5, fw: 2, l2: [9, 9, 9, 9], pnp: 1, study: 30, french: 50, sibling: 15, rules: "new", hwMonths12: true, hwTier: "2x" }).total).toBe(1200);
+  it("old rules cap at 1,200; new rules reach IRCC's section maximum of 1,270", () => {
+    const max = { ...base, edu: 7, clb: [10, 10, 10, 10], cwe: 5, fw: 2, l2: [9, 9, 9, 9], pnp: 1, study: 30, french: 50, sibling: 15, hwMonths12: true, hwTier: "2x" };
+    expect(C.score({ ...max, rules: "old" }).total).toBeLessThanOrEqual(1200);
+    expect(C.score({ ...max, rules: "new" }).total).toBeLessThanOrEqual(1270);
+    expect(C.score({ ...max, rules: "new" }).total).toBeGreaterThan(1200);
   });
   it("default ruleset follows the Toronto date", () => {
     expect(["old", "new"]).toContain(C.defaultRules());

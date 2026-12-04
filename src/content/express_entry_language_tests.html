@@ -1,0 +1,92 @@
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:#f9fafb;color:#1f2937;line-height:1.6}
+.page-hero{background:#d32f2f;color:#fff;padding:48px 16px 40px;text-align:center}
+.page-hero h1{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;margin-bottom:10px}
+.page-hero p{font-size:15px;opacity:.88;max-width:560px;margin:0 auto}
+.breadcrumb{background:#fff;border-bottom:1px solid #e5e7eb;padding:10px 16px;font-size:13px;color:#6b7280}
+.breadcrumb a{color:#d32f2f;text-decoration:none}
+.breadcrumb span{margin:0 6px}
+.container{max-width:900px;margin:0 auto;padding:40px 16px 60px}
+.card{background:#fff;border-radius:10px;border:1px solid #e5e7eb;padding:32px;margin-bottom:24px;box-shadow:0 1px 3px rgba(0,0,0,0.05)}
+.section-title{font-size:1.1rem;font-weight:700;color:#d32f2f;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid #fecaca}
+p{margin-bottom:12px;font-size:15px;color:#374151;line-height:1.75}
+ul,ol{padding-left:20px;margin-bottom:12px}
+li{font-size:15px;color:#374151;line-height:1.8;margin-bottom:4px}
+h3{font-size:1rem;font-weight:700;color:#111;margin:20px 0 8px}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin:24px 0}
+.stat-box{background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:20px;text-align:center}
+.stat-box .num{font-size:2rem;font-weight:800;color:#d32f2f;display:block}
+.stat-box .lbl{font-size:12px;color:#6b7280;margin-top:4px}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin:24px 0}
+.contact-card{background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:24px;text-align:center}
+.contact-card .icon{font-size:28px;margin-bottom:12px}
+.contact-card h4{font-size:14px;font-weight:700;color:#111;margin-bottom:6px}
+.contact-card p{font-size:13px;color:#6b7280;margin:0}
+.contact-card a{color:#d32f2f;text-decoration:none;font-weight:600}
+.form-group{margin-bottom:18px}
+label{display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px}
+input,select,textarea{width:100%;border:1px solid #d1d5db;border-radius:7px;padding:10px 14px;font-size:14px;color:#1f2937;background:#fff;outline:none;transition:border .2s}
+input:focus,select:focus,textarea:focus{border-color:#d32f2f;box-shadow:0 0 0 3px rgba(211,47,47,0.1)}
+textarea{resize:vertical;min-height:130px}
+.btn-red{background:#d32f2f;color:#fff;font-size:14px;font-weight:700;padding:12px 28px;border-radius:8px;border:none;cursor:pointer;width:100%}
+.btn-red:hover{background:#b71c1c}
+.toc{background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:20px 24px;margin-bottom:28px}
+.toc h4{font-size:14px;font-weight:700;color:#d32f2f;margin-bottom:10px}
+.toc ol{padding-left:18px}
+.toc li{font-size:13px;color:#374151;line-height:1.9}
+.toc a{color:#d32f2f;text-decoration:none}
+.last-updated{background:#f3f4f6;border-radius:6px;padding:8px 14px;font-size:12px;color:#6b7280;display:inline-block;margin-bottom:24px}
+@media(max-width:600px){.card{padding:20px}.stat-grid{grid-template-columns:1fr 1fr}}
+</style>
+
+
+
+<style>
+@media(max-width:900px){#crsDesktopNav{display:none !important}#crsHamburger{display:block !important}}
+</style>
+
+
+<style>
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.result-box{background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:20px;margin-top:18px;display:none}
+.result-box.show{display:block}
+.result-box .big{font-size:2.2rem;font-weight:800;color:#d32f2f;line-height:1.1}
+table.data{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:14px;background:#fff}
+table.data th,table.data td{border:1px solid #e5e7eb;padding:8px 10px;text-align:left}
+table.data th{background:#fef2f2;color:#7f1d1d}
+.note{background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:12px 16px;font-size:14px;margin:14px 0;color:#78350f}
+.faq-item{border-top:1px solid #e5e7eb;padding:12px 0}
+.faq-item h3{margin:0 0 6px}
+.src{font-size:13px;color:#6b7280}
+.src a{color:#d32f2f}
+.row-btn{background:#fff;color:#d32f2f;border:1px solid #d32f2f;border-radius:6px;padding:6px 12px;font-weight:600;cursor:pointer;font-size:13px;width:auto}
+</style>
+<div class="page-hero"><h1>IELTS vs CELPIP vs PTE vs TEF vs TCF: Express Entry Language Tests 2026</h1><p>Which approved language test gives you the best chance at a high CRS score</p></div>
+<div class="breadcrumb" style="max-width:900px;margin:0 auto;padding:10px 16px"><a href="/">Home</a><span>›</span> Language Tests</div>
+<div class="container">
+
+<div class="card"><h2 class="section-title">IELTS, CELPIP, PTE Core, TEF Canada or TCF Canada: which should you take?</h2>
+<p>Language is the biggest lever on your Comprehensive Ranking System score. Raising each ability from CLB 7 to CLB 9 can add well over 100 points once skill-transferability points are included, and a French test can add up to 50 extra points for strong French. Choosing the right test matters because they are scored differently, and the format that suits you can mean a full CLB level of difference.</p>
+<table class="data"><thead><tr><th>Test</th><th>Language</th><th>Format</th><th>Good fit if you…</th></tr></thead><tbody>
+<tr><td>IELTS General Training</td><td>English</td><td>Paper or computer; speaking is a face-to-face interview in person or by video</td><td>Prefer a human examiner and can book a nearby centre</td></tr>
+<tr><td>CELPIP-General</td><td>English</td><td>Computer only; speaking is recorded</td><td>Type faster than you write, and want everything on screen</td></tr>
+<tr><td>PTE Core</td><td>English</td><td>Computer only, AI-scored</td><td>Want quick results and are comfortable with automated scoring</td></tr>
+<tr><td>TEF Canada</td><td>French</td><td>Four modules</td><td>Studied French and want French bonus points</td></tr>
+<tr><td>TCF Canada</td><td>French</td><td>Four modules</td><td>Studied French and want French bonus points</td></tr></tbody></table>
+<p class="src">All five are approved by IRCC for Express Entry. IELTS Academic is not accepted. See IRCC’s <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/language-requirements/language-testing.html" target="_blank" rel="noopener noreferrer">language testing page</a>.</p></div>
+
+<div class="card"><h2 class="section-title">How to choose</h2>
+<ol><li><strong>Match your strengths.</strong> Candidates who speak well but write slowly often prefer IELTS; those who read and type quickly often prefer CELPIP or PTE Core.</li>
+<li><strong>Do a timed practice test of each.</strong> Official practice material is free or cheap. Convert each result with the <a href="/clb-calculator">CLB calculator</a> and compare.</li>
+<li><strong>Check availability and cost.</strong> Test dates, locations and prices differ by country, so look at the provider’s booking page before deciding.</li>
+<li><strong>Plan the validity window.</strong> Results must be valid when you create your profile and when you apply for PR, which is two years from the test date.</li>
+<li><strong>Consider French.</strong> Even intermediate French can add additional points under the CRS, and French-language draws often have lower cut-offs. See the latest <a href="/crs-cutoff-scores">cut-off scores</a> and the <a href="/how-to-improve-crs-score">ways to improve your CRS score</a>.</li></ol></div>
+
+<div class="card"><h2 class="section-title">Retakes and common pitfalls</h2>
+<p>You may retake a test as often as the provider allows, and only the results you submit count. Choose the sitting where all four abilities are strongest, because IRCC does not combine abilities across different sittings or different tests. Typical issues are running out of time in the writing section, under-practising the speaking tasks, and booking so late that results arrive after you are invited. Allow a few weeks for results and, if needed, a re-sit before you plan to enter the pool.</p>
+<div class="note">This page compares test types in general. It does not endorse a test provider, and we are not affiliated with any of them.</div></div>
+
+<div class="card"><h2 class="section-title">Frequently asked questions</h2><div class="faq-item"><h3>Which English test is easiest for Express Entry?</h3><p>There is no single easiest test. They are scored differently and suit different people. Try a practice test of each and convert it to CLB.</p></div><div class="faq-item"><h3>Is PTE Core accepted?</h3><p>Yes. PTE Core is an approved English test for Express Entry, along with IELTS General Training and CELPIP-General.</p></div><div class="faq-item"><h3>Can I mix scores from different tests?</h3><p>No. The four abilities must come from the same sitting of one test per language.</p></div><div class="faq-item"><h3>Does French help my CRS score?</h3><p>Yes. A strong French result can earn additional points and also second-language points if English is your first language.</p></div><div class="faq-item"><h3>How long are results valid?</h3><p>Two years from the test date, both when you create your profile and when you submit your application.</p></div></div>
+<div class="card"><h2 class="section-title">About this page</h2><p>This tool gives an estimate for planning only. It is not legal or immigration advice and is not affiliated with IRCC or the Government of Canada. Always confirm figures on <a href="https://www.canada.ca/en/immigration-refugees-citizenship.html" target="_blank" rel="noopener noreferrer">canada.ca</a> before you act.</p><p>Content is written and checked by the CRS Score Calculator editorial team against official IRCC pages (see our <a href="/editorial-policy">editorial policy</a>). Found a mistake? <a href="/contact">Tell us</a> and we will correct it.</p></div>
+</div>

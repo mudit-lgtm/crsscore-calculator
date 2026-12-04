@@ -1,0 +1,15 @@
+var POF={1:15263,2:19001,3:23360,4:28362,5:32168,6:36280,7:40392};var POF_EXTRA=4112;
+function pofFmt(n){return "$"+Math.round(n).toLocaleString("en-CA");}
+function pofSizeChange(){document.getElementById("extraWrap").style.display=document.getElementById("famSize").value==="8"?"block":"none";}
+function pofCalc(){
+  var s=parseInt(document.getElementById("famSize").value,10),n=s;
+  if(s===8){n=Math.max(8,parseInt(document.getElementById("famExtra").value,10)||8);}
+  var need=n<=7?POF[n]:POF[7]+(n-7)*POF_EXTRA;
+  document.getElementById("pofAmount").textContent=pofFmt(need);
+  var raw=document.getElementById("myFunds").value,msg="Family size "+n+": you need at least "+pofFmt(need)+" unless you are exempt (CEC, or a valid job offer with work authorization).";
+  if(raw!==""){var f=parseFloat(raw)||0;msg+=f>=need?" You have "+pofFmt(f)+", which is "+pofFmt(f-need)+" above the minimum.":" You have "+pofFmt(f)+", which is "+pofFmt(need-f)+" short of the minimum.";}
+  document.getElementById("pofMsg").textContent=msg+" Amounts are from IRCC's table updated 7 July 2025; confirm the current figures on canada.ca.";
+  document.getElementById("pofResult").className="result-box show";
+}
+document.getElementById("famSize").addEventListener("change",pofSizeChange);
+document.getElementById("pofBtn").addEventListener("click",pofCalc);
