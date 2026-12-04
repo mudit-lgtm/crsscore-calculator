@@ -74,95 +74,37 @@ function crsToggleMenu(){
   function toggleLang2(sel) { document.getElementById('lang2Fields').style.display = sel.value !== 'none' ? 'grid' : 'none'; }
   function toggleSpouseLang(sel) { document.getElementById('spouseLangFields').style.display = sel.value !== 'none' ? 'grid' : 'none'; }
 
-  // CRS CALCULATION
-  const AGE_PTS = {
-    '17under':[0,0],'18':[99,90],'19':[105,95],'20':[110,100],'21':[110,100],'22':[110,100],
-    '23':[110,100],'24':[110,100],'25':[110,100],'26':[110,100],'27':[110,100],'28':[110,100],
-    '29':[110,100],'30':[105,95],'31':[99,90],'32':[94,85],'33':[88,80],'34':[83,75],
-    '35':[77,70],'36':[72,65],'37':[66,60],'38':[61,55],'39':[55,50],'40':[50,45],
-    '41':[39,35],'42':[28,25],'43':[17,15],'44':[6,5],'45plus':[0,0]
-  };
-  const EDU_PTS = {0:[0,0],1:[28,25],2:[84,75],3:[91,81],4:[112,100],5:[119,106],6:[126,112],7:[140,119]};
-  const LANG1_PTS = {4:6,5:6,6:8,7:16,8:22,9:29,10:32};
-  const LANG2_PTS = {4:0,5:1,6:1};
-  const CANWORK_S = {0:0,1:40,2:53,3:64,4:72,5:80};
-  const CANWORK_M = {0:0,1:35,2:46,3:56,4:63,5:70};
-  const SP_EDU = {0:0,1:2,2:6,3:7,4:8,5:9,6:10,7:10};
-  const SP_LANG = {4:0,5:1,6:1,7:3,8:3,9:5};
-  const SP_WORK = {0:0,1:5,2:7,3:8,4:10,5:10};
-
+  // CRS CALCULATION — uses the shared IRCC-accurate engine (crs-core.js)
   function getR(name) { const e = document.querySelector(`input[name="${name}"]:checked`); return e ? e.value : '0'; }
-
-  function skillTransfer(fexp, langMin, edu, trades, eduLang) {
-    let p = 0;
-    if (langMin >= 7) { p += fexp === '1' ? 13 : fexp === '2' ? 25 : 0; }
-    if (langMin >= 9) { p += fexp === '1' ? 12 : fexp === '2' ? 12 : 0; }
-    if (eduLang === '1' && langMin >= 7) { p += parseInt(edu) >= 4 ? 25 : parseInt(edu) >= 2 ? 13 : 0; }
-    if (fexp !== '0' && parseInt(edu) >= 4) { p += 13; if (fexp === '2') p += 12; }
-    if (trades === '1' && langMin >= 5) { p += langMin >= 7 ? 50 : 25; }
-    return Math.min(100, p);
-  }
-
   function clbOf(id) { return parseInt(document.getElementById(id)?.value || '0') || 0; }
+  function useNewRules() { return new Date() >= new Date('2026-11-03T00:00:00-05:00'); }
 
   function calculateCRS(ev) {
     if (ev && ev.preventDefault) ev.preventDefault();
-    const married = getR('marital') === 'married';
-    const spouseComing = getR('spouseComing') === 'yes';
-    const withSpouse = married && spouseComing;
-    const i = withSpouse ? 1 : 0;
-
-    const ageSel = document.getElementById('age')?.value || '45plus';
-    const age = (AGE_PTS[ageSel] || [0, 0])[i];
-
-    const eduVal = document.getElementById('education')?.value || '0';
-    const edu = (EDU_PTS[eduVal] || [0, 0])[i];
-
-    const l1 = [clbOf('langSpeaking'), clbOf('langListening'), clbOf('langReading'), clbOf('langWriting')];
-    const langMin = Math.min.apply(null, l1);
-    const langMax = withSpouse ? 32 : 34;
-    let lang1 = 0;
-    l1.forEach(c => { lang1 += Math.min(LANG1_PTS[c] || 0, langMax); });
-
+    const withSpouse = getR('marital') === 'married' && getR('spouseComing') === 'yes';
+    const spUsed = (document.getElementById('spouseLangTest')?.value || 'none') !== 'none';
     const l2Used = (document.getElementById('lang2Test')?.value || 'none') !== 'none';
-    let lang2 = 0;
-    if (l2Used) {
-      [clbOf('l2s'), clbOf('l2l'), clbOf('l2r'), clbOf('l2w')].forEach(c => {
-        lang2 += c >= 9 ? (withSpouse ? 6 : 6) : c >= 7 ? 3 : c >= 5 ? 1 : 0;
-      });
-      lang2 = Math.min(lang2, withSpouse ? 22 : 24);
-    }
-
-    const canYears = parseInt(document.getElementById('canadianExp')?.value || '0') || 0;
-    const canExp = (withSpouse ? CANWORK_M : CANWORK_S)[canYears] || 0;
-
-    const coreA = age + edu + lang1 + lang2 + canExp;
-
-    let coreB = 0;
-    if (withSpouse) {
-      coreB += SP_EDU[document.getElementById('spouseEdu')?.value || '0'] || 0;
-      coreB += SP_WORK[parseInt(document.getElementById('spouseCanExp')?.value || '0') || 0] || 0;
-      const spTest = (document.getElementById('spouseLangTest')?.value || 'none') !== 'none';
-      if (spTest) {
-        [clbOf('sls'), clbOf('sll'), clbOf('slr'), clbOf('slw')].forEach(c => {
-          coreB += c >= 9 ? 5 : c >= 7 ? 3 : c >= 5 ? 1 : 0;
-        });
-      }
-      coreB = Math.min(coreB, 40);
-    }
-
-    const fexp = document.getElementById('foreignExp')?.value || '0';
-    const st = skillTransfer(fexp, langMin, eduVal, getR('tradesCert'), getR('eduLang'));
-
-    let extra = 0;
-    extra += parseInt(getR('pnp')) || 0;
-    extra += parseInt(getR('canEdu')) || 0;
-    extra += parseInt(getR('canEdu2')) || 0;
-    extra += parseInt(getR('sibling')) || 0;
-    extra += parseInt(getR('frBonus')) || 0;
-    extra = Math.min(extra, 600);
-
-    const total = Math.min(1200, coreA + coreB + st + extra);
+    const r = window.CRSCore.score({
+      rules: useNewRules() ? 'new' : 'old',
+      age: document.getElementById('age')?.value || '45',
+      spouse: withSpouse,
+      edu: parseInt(document.getElementById('education')?.value || '0') || 0,
+      clb: [clbOf('langSpeaking'), clbOf('langListening'), clbOf('langReading'), clbOf('langWriting')],
+      l2: l2Used ? [clbOf('l2s'), clbOf('l2l'), clbOf('l2r'), clbOf('l2w')] : null,
+      cwe: parseInt(document.getElementById('canadianExp')?.value || '0') || 0,
+      fw: parseInt(document.getElementById('foreignExp')?.value || '0') || 0,
+      trades: getR('tradesCert') === '1',
+      sp: withSpouse ? {
+        edu: parseInt(document.getElementById('spouseEdu')?.value || '0') || 0,
+        clb: spUsed ? [clbOf('sls'), clbOf('sll'), clbOf('slr'), clbOf('slw')] : null,
+        cwe: parseInt(document.getElementById('spouseCanExp')?.value || '0') || 0
+      } : null,
+      pnp: parseInt(getR('pnp')) > 0,
+      sibling: parseInt(getR('sibling')) || 0,
+      french: parseInt(getR('frBonus')) || 0,
+      study: Math.max(parseInt(getR('canEdu')) || 0, parseInt(getR('canEdu2')) || 0)
+    });
+    const coreA = r.A, coreB = r.B, st = r.C, extra = r.D, total = r.total;
 
     const num = document.getElementById('scoreNumber');
     if (num) num.textContent = total;
@@ -183,6 +125,7 @@ function crsToggleMenu(){
         ['Core / human capital', coreA],
         ['Spouse factors', coreB],
         ['Skill transferability', st],
+        ...(r.L > 0 ? [['Labour market integration (from 3 Nov 2026)', r.L]] : []),
         ['Additional points', extra],
         ['Total CRS score', total]
       ].map(r => `<div class="bd-row"><span>${r[0]}</span><strong>${r[1]}</strong></div>`).join('');

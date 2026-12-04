@@ -305,23 +305,23 @@
                 <label for="age">Age</label>
                 <select id="age" name="age">
                   <option value="">— Select age —</option>
-                  <option value="0">17 or under</option>
-                  <option value="99">18</option>
-                  <option value="105">19</option>
-                  <option value="110">20–29 (max 110)</option>
-                  <option value="110">20</option><option value="110">21</option>
-                  <option value="110">22</option><option value="110">23</option>
-                  <option value="110">24</option><option value="110">25</option>
-                  <option value="110">26</option><option value="110">27</option>
-                  <option value="110">28</option><option value="110">29</option>
-                  <option value="105">30</option><option value="99">31</option>
-                  <option value="94">32</option><option value="88">33</option>
-                  <option value="83">34</option><option value="77">35</option>
-                  <option value="72">36</option><option value="66">37</option>
-                  <option value="61">38</option><option value="55">39</option>
-                  <option value="50">40</option><option value="39">41</option>
-                  <option value="28">42</option><option value="17">43</option>
-                  <option value="6">44</option><option value="0">45+</option>
+                  <option value="17">17 or under</option>
+                  <option value="18">18</option>
+                  <option value="19">19</option>
+                  <option value="25">20–29 (max 110)</option>
+                  <option value="20">20</option><option value="21">21</option>
+                  <option value="22">22</option><option value="23">23</option>
+                  <option value="24">24</option><option value="25">25</option>
+                  <option value="26">26</option><option value="27">27</option>
+                  <option value="28">28</option><option value="29">29</option>
+                  <option value="30">30</option><option value="31">31</option>
+                  <option value="32">32</option><option value="33">33</option>
+                  <option value="34">34</option><option value="35">35</option>
+                  <option value="36">36</option><option value="37">37</option>
+                  <option value="38">38</option><option value="39">39</option>
+                  <option value="40">40</option><option value="41">41</option>
+                  <option value="42">42</option><option value="43">43</option>
+                  <option value="44">44</option><option value="45">45+</option>
                 </select>
               </div>
               <div class="field">
@@ -333,28 +333,12 @@
               </div>
               <div class="field">
                 <label for="education">Highest Education Level</label>
-                <select id="education" name="education">
-                  <option value="0">Less than secondary</option>
-                  <option value="28">Secondary school diploma</option>
-                  <option value="84">1-year post-secondary</option>
-                  <option value="91">2-year post-secondary</option>
-                  <option value="112">Bachelor's / 3-year diploma</option>
-                  <option value="119">Two or more certificates / degrees</option>
-                  <option value="123">Master's / professional degree</option>
-                  <option value="140">Doctoral (PhD)</option>
-                </select>
+                <select id="education" name="education"><option value="0">Less than secondary</option><option value="1">Secondary school diploma</option><option value="2">1-year post-secondary</option><option value="3">2-year post-secondary</option><option value="4">Bachelor's / 3-year diploma</option><option value="5">Two or more certificates / degrees</option><option value="6">Master's / professional degree</option><option value="7">Doctoral (PhD)</option></select>
                 <span class="hint">ECA not required for CEC eligibility but boosts CRS</span>
               </div>
               <div class="field">
                 <label for="canadaExp">🍁 Canadian Work Experience <span style="color:var(--teal);font-weight:700;">(CEC Key Factor)</span></label>
-                <select id="canadaExp" name="canadaExp">
-                  <option value="0">None (not eligible for CEC)</option>
-                  <option value="40">1 year — min. CEC eligibility (+40 pts)</option>
-                  <option value="53">2 years (+53 pts)</option>
-                  <option value="64">3 years (+64 pts)</option>
-                  <option value="72">4 years (+72 pts)</option>
-                  <option value="80">5+ years (+80 pts)</option>
-                </select>
+                <select id="canadaExp" name="canadaExp"><option value="0">None (not eligible for CEC)</option><option value="1">1 year — minimum for CEC</option><option value="2">2 years</option><option value="3">3 years</option><option value="4">4 years</option><option value="5">5+ years</option></select>
               </div>
             </div>
 
@@ -374,26 +358,11 @@
               <div class="section-body">
                 <div class="field">
                   <label for="spouseEdu">Spouse's Education</label>
-                  <select id="spouseEdu">
-                    <option value="0">Less than secondary</option>
-                    <option value="2">Secondary diploma</option>
-                    <option value="6">1-year post-secondary</option>
-                    <option value="7">2-year post-secondary</option>
-                    <option value="8">Bachelor's / 3-year diploma</option>
-                    <option value="9">Two or more degrees</option>
-                    <option value="10">Master's / professional / PhD</option>
-                  </select>
+                  <select id="spouseEdu"><option value="0">Less than secondary</option><option value="1">Secondary diploma</option><option value="2">1-year post-secondary</option><option value="3">2-year post-secondary</option><option value="4">Bachelor's / 3-year diploma</option><option value="5">Two or more degrees</option><option value="6">Master's / professional</option><option value="7">PhD</option></select>
                 </div>
                 <div class="field">
                   <label for="spouseCanExp">Spouse's Canadian Work Exp.</label>
-                  <select id="spouseCanExp">
-                    <option value="0">None</option>
-                    <option value="5">1 year</option>
-                    <option value="7">2 years</option>
-                    <option value="8">3 years</option>
-                    <option value="9">4 years</option>
-                    <option value="10">5+ years</option>
-                  </select>
+                  <select id="spouseCanExp"><option value="0">None</option><option value="1">1 year</option><option value="2">2 years</option><option value="3">3 years</option><option value="4">4 years</option><option value="5">5+ years</option></select>
                 </div>
               </div>
             </div>
@@ -435,16 +404,6 @@
                   <input type="number" id="ss" step="0.5" min="0" max="9" placeholder="e.g. 7.0" />
                 </div>
               </div>
-              <div class="field">
-                <label for="lang2Test">Second Language Test <span class="opt">(optional)</span></label>
-                <select id="lang2Test">
-                  <option value="none">None / Not applicable</option>
-                  <option value="ielts">IELTS</option>
-                  <option value="celpip">CELPIP-G</option>
-                  <option value="tef">TEF Canada</option>
-                  <option value="tcf">TCF Canada</option>
-                </select>
-              </div>
             </div>
           </div>
 
@@ -458,11 +417,7 @@
             <div class="section-body" id="body-work">
               <div class="field">
                 <label for="foreignExp">Foreign Skilled Work Experience</label>
-                <select id="foreignExp">
-                  <option value="0">None</option>
-                  <option value="13">1–2 years (+13 pts transferability)</option>
-                  <option value="25">3+ years (+25 pts transferability)</option>
-                </select>
+                <select id="foreignExp"><option value="0">None</option><option value="1">1–2 years</option><option value="2">3+ years</option></select>
               </div>
               <div class="field">
                 <label for="nocLevel">NOC TEER Category</label>

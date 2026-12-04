@@ -276,7 +276,49 @@
     return fromTable(t, skill, value);
   }
 
+  /**
+   * Score the shared "family" calculator form (fsw, healthcare, fst, alberta, ontario, cec, bc, ...).
+   * Reads the common element ids from the document and returns the engine result plus the raw codes.
+   * Option values are codes (CLB level, education 0-7, years of experience), never points.
+   */
+  function formScore(doc, rulesOverride) {
+    doc = doc || document;
+    var g = function (id) { var e = doc.getElementById(id); return e ? e.value : ""; };
+    var n = function (id) { return parseInt(g(id), 10) || 0; };
+    var married = g("marital") === "married";
+    var clb = [n("l1s"), n("l1l"), n("l1r"), n("l1w")];
+    var spL = n("spouseLang");
+    var cwe = n("canExp"), fw = n("forExp");
+    var r = score({
+      rules: rulesOverride || defaultRules(),
+      age: g("age"),
+      spouse: married,
+      edu: n("education"),
+      clb: clb,
+      l2: null,
+      cwe: cwe,
+      fw: fw,
+      trades: g("tradeCert") === "yes",
+      sp: married ? { edu: n("spouseEdu"), clb: spL >= 4 ? [spL, spL, spL, spL] : null, cwe: n("spouseExp") } : null,
+      pnp: num(g("pnp")) > 0,
+      sibling: n("sibling"),
+      french: n("frenchLang"),
+      study: n("canadianEdu")
+    });
+    return { r: r, clb: clb, married: married, cwe: cwe, fw: fw, cwePts: cwePoints(cwe, married) };
+  }
+
+  /** Read the test-score inputs (langTest select + ls/rs/ws/ss number inputs) into [speaking, listening, reading, writing] CLB. */
+  function clbFromTestForm(doc) {
+    doc = doc || document;
+    var g = function (id) { var e = doc.getElementById(id); return e ? e.value : ""; };
+    var t = g("langTest") || "ielts";
+    return [testToClb(t, "speaking", g("ss")), testToClb(t, "listening", g("ls")), testToClb(t, "reading", g("rs")), testToClb(t, "writing", g("ws"))];
+  }
+
   return {
+    clbFromTestForm: clbFromTestForm,
+    formScore: formScore,
     RULE_CHANGE_DATE: RULE_CHANGE_DATE,
     defaultRules: defaultRules,
     torontoToday: torontoToday,

@@ -60,50 +60,14 @@
 
   // ── CRS calculation ──
   document.getElementById('calcBtn').addEventListener('click', function () {
-    const ageVal     = parseFloat(document.getElementById('age').value)       || 0;
-    const eduVal     = parseFloat(document.getElementById('education').value) || 0;
-    const married    = document.getElementById('marital').value === 'married';
-    const spEdu      = parseFloat(document.getElementById('spouseEdu').value) || 0;
-    const spExp      = parseFloat(document.getElementById('spouseExp').value) || 0;
-    const spLang     = parseFloat(document.getElementById('spouseLang').value) || 0;
-
-    const ls = parseFloat(document.getElementById('l1s').value) || 0;
-    const ll = parseFloat(document.getElementById('l1l').value) || 0;
-    const lr = parseFloat(document.getElementById('l1r').value) || 0;
-    const lw = parseFloat(document.getElementById('l1w').value) || 0;
-    const langTotal  = ls + ll + lr + lw;
-
-    const canExp     = parseFloat(document.getElementById('canExp').value)     || 0;
-    const forExp     = parseFloat(document.getElementById('forExp').value)     || 0;
-    const pnp        = parseFloat(document.getElementById('pnp').value)        || 0;
-    const jobOffer   = parseFloat(document.getElementById('jobOffer').value)   || 0;
-    const sibling    = parseFloat(document.getElementById('sibling').value)    || 0;
-    const canEdu     = parseFloat(document.getElementById('canadianEdu').value)|| 0;
-    const frenchBonus= parseFloat(document.getElementById('frenchLang').value) || 0;
-
-    // Core A (singles vs married — married gets ~90% of singles points in core)
-    let coreA;
-    if (married) {
-      coreA = Math.round(ageVal * 0.9 + eduVal * 0.82 + langTotal * 0.9 + canExp * 0.85);
-    } else {
-      coreA = ageVal + eduVal + langTotal + canExp;
-    }
-
-    // Spouse section B
-    const coreB = married ? Math.min(40, spEdu + spExp + spLang) : 0;
-
-    // Skill transferability (Section C, max 100)
-    let skillTrans = 0;
-    if (eduVal >= 120 && langTotal >= 80) skillTrans += 50;
-    else if (eduVal >= 90 && langTotal >= 60) skillTrans += 25;
-    if (canExp >= 40 && langTotal >= 80) skillTrans += 25;
-    if (canExp >= 40 && eduVal >= 120) skillTrans += 25;
-    if (forExp > 0 && canExp >= 40) skillTrans += 25;
-    if (forExp > 0 && langTotal >= 80) skillTrans += 25;
-    skillTrans = Math.min(100, skillTrans);
-
-    const addPoints = pnp + jobOffer + sibling + canEdu + frenchBonus;
-    const total = Math.min(1200, coreA + coreB + skillTrans + addPoints);
+const F = CRSCore.formScore(document);
+  const R = F.r;
+  const ls = F.clb[0], ll = F.clb[1], lr = F.clb[2], lw = F.clb[3];
+  const married = F.married;
+  const total = R.total, coreA = R.A + R.L, coreB = R.B, skillTrans = R.C, skillT = R.C;
+  const addPoints = R.D, addPts = R.D;
+  const langTotal = R.parts.l1 + R.parts.l2, langScore = langTotal;
+  const canExp = F.cwe, forExp = F.fw, cwePts = F.cwePts;
 
     // FSW 67 grid
     const fsw = calcFsw67();
@@ -119,7 +83,7 @@
 
     // FSW eligibility tag
     const eligEl = document.getElementById('fswEligTag');
-    const clbMinOk = Math.min(ls, ll, lr, lw) >= 15; // CLB 7 = value 15
+    const clbMinOk = Math.min(ls, ll, lr, lw) >= 7; // CLB 7
     let eligHTML = '';
     if (!clbMinOk) {
       eligHTML = '<div class="status-tag tag-red" style="margin-top:8px;">❌ Language below FSW minimum (CLB 7 required in all 4 skills). Use <a href="/ielts-crs-calculator" style="color:var(--red)">CLB Converter</a> to check.</div>';
@@ -136,7 +100,7 @@
     document.getElementById('totalScore').textContent = total;
     document.getElementById('rCore').textContent      = coreA + coreB;
     document.getElementById('rLang').textContent      = langTotal;
-    document.getElementById('rWork').textContent      = canExp + forExp;
+    document.getElementById('rWork').textContent      = cwePts;
     document.getElementById('rExtra').textContent     = skillTrans + addPoints;
 
     // Draw competitiveness tag

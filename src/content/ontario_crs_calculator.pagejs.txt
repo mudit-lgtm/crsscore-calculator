@@ -23,59 +23,28 @@ function getVal(id) { return parseFloat(document.getElementById(id).value) || 0;
 function getSel(id) { return document.getElementById(id).value; }
 
 document.getElementById('calcBtn').addEventListener('click', function () {
-  const age = getVal('age');
-  const edu = getVal('education');
-  const married = getSel('marital') === 'married';
-  const langScore = getVal('l1s') + getVal('l1l') + getVal('l1r') + getVal('l1w');
-  const canExp = getVal('canExp');
-  const forExp = getVal('forExp');
-
-  // Core (Section A)
-  let coreA;
-  if (married) {
-    coreA = Math.round(age * 0.9 + edu * 0.82 + langScore * 0.9 + canExp * 0.85);
-  } else {
-    coreA = age + edu + langScore + canExp;
-  }
-
-  // Spouse (Section B)
-  const spouseEdu = getVal('spouseEdu');
-  const spouseExp = getVal('spouseExp');
-  const spouseLang = getVal('spouseLang');
-  const coreB = married ? Math.min(40, spouseEdu + spouseExp + spouseLang) : 0;
-
-  // Skill Transferability (Section C)
-  let skillTrans = 0;
-  if (edu >= 120 && langScore >= 80) skillTrans += 50;
-  else if (edu >= 90 && langScore >= 60) skillTrans += 25;
-  if (canExp >= 40 && langScore >= 80) skillTrans += 25;
-  if (canExp >= 40 && edu >= 120) skillTrans += 25;
-  if (forExp > 0 && canExp >= 40) skillTrans += 25;
-  skillTrans = Math.min(100, skillTrans);
-
-  // Additional Points (Section D)
-  const pnp = getVal('pnp');
-  const jobOffer = getVal('jobOffer');
-  const sibling = getVal('sibling');
-  const canadianEdu = getVal('canadianEdu');
-  const frenchLang = getVal('frenchLang');
-  const addPoints = pnp + jobOffer + sibling + canadianEdu + frenchLang;
-
-  const total = Math.min(1200, coreA + coreB + skillTrans + addPoints);
+const F = CRSCore.formScore(document);
+  const R = F.r;
+  const ls = F.clb[0], ll = F.clb[1], lr = F.clb[2], lw = F.clb[3];
+  const married = F.married;
+  const total = R.total, coreA = R.A + R.L, coreB = R.B, skillTrans = R.C, skillT = R.C;
+  const addPoints = R.D, addPts = R.D;
+  const langTotal = R.parts.l1 + R.parts.l2, langScore = langTotal;
+  const canExp = F.cwe, forExp = F.fw, cwePts = F.cwePts;
 
   // Display scores
   document.getElementById('totalScore').textContent = total;
   document.getElementById('rCore').textContent = coreA + coreB;
   document.getElementById('rLang').textContent = langScore;
-  document.getElementById('rWork').textContent = canExp + forExp;
+  document.getElementById('rWork').textContent = cwePts;
   document.getElementById('rExtra').textContent = skillTrans + addPoints;
 
   // Ontario eligibility tag
   const ontOcc = getSel('ontarioOcc') === 'yes';
-  const clbMin = Math.min(getVal('l1s'), getVal('l1l'), getVal('l1r'), getVal('l1w'));
-  const meetsLang = clbMin >= 22; // CLB 7 = value 22 in our scale
-  const meetsEdu = edu >= 120; // Bachelor's+
-  const meetsExp = canExp >= 40 || forExp > 0;
+  const clbMin = Math.min(ls, ll, lr, lw);
+  const meetsLang = clbMin >= 7; // CLB 7
+  const meetsEdu = R.parts.edu >= 0 && parseInt(document.getElementById('education').value || '0') >= 4; // Bachelor's+
+  const meetsExp = canExp >= 1 || forExp > 0;
   const tagEl = document.getElementById('ontarioTag');
   let tagHTML = '';
 
