@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 import { applyTokens } from "@/lib/draws";
 import { LAST_UPDATED_LONG, LAST_UPDATED_ISO } from "@/config/lastUpdated";
 import { mountAd } from "@/components/AdSlot";
+import crsCoreSource from "@/content/crs-core.js?raw";
 
 const NOTE = `<aside class="crs-note">Estimate only. Not legal or immigration advice. Not affiliated with IRCC or the Government of Canada. Check <a href="https://www.canada.ca/en/immigration-refugees-citizenship.html" target="_blank" rel="noopener noreferrer">canada.ca</a> for official rules. <a href="/disclaimer">Read the disclaimer</a>.</aside>`;
 const AD = `<div class="crs-ad-anchor" aria-hidden="true"></div>`;
@@ -96,6 +97,13 @@ export default function StaticPage({ html: rawHtml, js, externalScripts = [], ki
 
   useEffect(() => {
     const added: HTMLScriptElement[] = [];
+
+    // Shared CRS scoring engine: one copy of IRCC's tables for every calculator page.
+    if (!(window as unknown as { CRSCore?: unknown }).CRSCore) {
+      const core = document.createElement("script");
+      core.textContent = crsCoreSource;
+      document.head.appendChild(core);
+    }
 
     externalScripts.forEach((src) => {
       const el = document.createElement("script");
