@@ -24,104 +24,20 @@
       document.getElementById("speaking").value = "7.0";
     }
 
-    function clbListening(score) {
-      score = parseFloat(score);
-      if (score >= 8.5) return 10;
-      if (score >= 8.0) return 9;
-      if (score >= 7.5) return 8;
-      if (score >= 6.0) return 7;
-      if (score >= 5.5) return 6;
-      if (score >= 5.0) return 5;
-      if (score >= 4.5) return 4;
-      return 0;
-    }
+    // IRCC conversion tables (IELTS General Training) live in the shared engine.
+    function clbListening(score) { return CRSCore.testToClb("ielts", "listening", score); }
+    function clbReadingGeneral(score) { return CRSCore.testToClb("ielts", "reading", score); }
+    function clbReadingAcademic(score) { return CRSCore.testToClb("ielts", "reading", score); }
+    function clbWriting(score) { return CRSCore.testToClb("ielts", "writing", score); }
+    function clbSpeaking(score) { return CRSCore.testToClb("ielts", "speaking", score); }
 
-    function clbReadingGeneral(score) {
-      score = parseFloat(score);
-      if (score >= 8.0) return 10;
-      if (score >= 7.0) return 9;
-      if (score >= 6.5) return 8;
-      if (score >= 6.0) return 7;
-      if (score >= 5.0) return 6;
-      if (score >= 4.0) return 5;
-      if (score >= 3.5) return 4;
-      return 0;
-    }
+    function crsPerAbility(clb, marital) { return CRSCore.l1Ability(clb, marital !== "single"); }
 
-    function clbReadingAcademic(score) {
-      score = parseFloat(score);
-      if (score >= 8.0) return 10;
-      if (score >= 7.5) return 9;
-      if (score >= 6.5) return 8;
-      if (score >= 6.0) return 7;
-      if (score >= 5.0) return 6;
-      if (score >= 4.0) return 5;
-      if (score >= 3.5) return 4;
-      return 0;
-    }
-
-    function clbWriting(score) {
-      score = parseFloat(score);
-      if (score >= 7.5) return 10;
-      if (score >= 7.0) return 9;
-      if (score >= 6.5) return 8;
-      if (score >= 6.0) return 7;
-      if (score >= 5.5) return 6;
-      if (score >= 5.0) return 5;
-      if (score >= 4.0) return 4;
-      return 0;
-    }
-
-    function clbSpeaking(score) {
-      score = parseFloat(score);
-      if (score >= 7.5) return 10;
-      if (score >= 7.0) return 9;
-      if (score >= 6.5) return 8;
-      if (score >= 6.0) return 7;
-      if (score >= 5.5) return 6;
-      if (score >= 5.0) return 5;
-      if (score >= 4.0) return 4;
-      return 0;
-    }
-
-    function crsPerAbility(clb, marital) {
-      if (marital === "single") {
-        if (clb >= 10) return 34;
-        if (clb === 9) return 31;
-        if (clb === 8) return 23;
-        if (clb === 7) return 17;
-        if (clb <= 6 && clb >= 5) return 6;
-        if (clb === 4) return 0;
-        return 0;
-      } else {
-        if (clb >= 10) return 32;
-        if (clb === 9) return 29;
-        if (clb === 8) return 22;
-        if (clb === 7) return 16;
-        if (clb <= 6 && clb >= 5) return 6;
-        if (clb === 4) return 0;
-        return 0;
-      }
-    }
-
-    function estimateTransferability(minClb, education, foreignExp) {
-      let points = 0;
-
-      const eduStrong = ["two-year","bachelor","two-or-more","masters","phd"].includes(education);
-      const eduVeryStrong = ["bachelor","two-or-more","masters","phd"].includes(education);
-
-      if (minClb >= 9) {
-        if (eduVeryStrong) points += 50;
-        else if (eduStrong) points += 25;
-
-        if (foreignExp === "3") points += 50;
-        else if (foreignExp === "2" || foreignExp === "1") points += 25;
-      } else if (minClb >= 7) {
-        if (eduVeryStrong) points += 25;
-        if (foreignExp === "3") points += 25;
-      }
-
-      return Math.min(points, 100);
+    function estimateTransferability(minClb, education, foreignExp, marital) {
+      const eduCode = { none: 0, secondary: 1, "one-year": 2, "two-year": 3, bachelor: 4, "two-or-more": 5, masters: 6, phd: 7 }[education] || 0;
+      const fw = foreignExp === "3" ? 2 : foreignExp === "0" ? 0 : 1;
+      const t = CRSCore.transferability({ edu: eduCode, clbMin: minClb, cwe: 0, fw: fw, trades: false });
+      return t.total;
     }
 
     function calculate() {

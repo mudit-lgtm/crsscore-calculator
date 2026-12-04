@@ -24,16 +24,12 @@ function lookupIelts(score,map){
 function ieltsToCLB(score,skill){
   score=parseFloat(score);
   if(isNaN(score))return null;
-  if(skill==='L')return lookupIelts(score,IELTS_L);
-  if(skill==='R')return lookupIelts(score,IELTS_R);
-  if(skill==='W')return lookupIelts(score,IELTS_W);
-  if(skill==='S')return lookupIelts(score,IELTS_S);
-  return 4;
+  var name={L:'listening',R:'reading',W:'writing',S:'speaking'}[skill];
+  return window.CRSCore.testToClb('ielts',name,score);
 }
 
 function clbToCRS(clb,marital){
-  clb=Math.min(clb,10);
-  return (marital==='spouse'?CLB_PTS_SPOUSE:CLB_PTS_SINGLE)[clb]||6;
+  return window.CRSCore.l1Ability(clb,marital==='spouse');
 }
 
 function updateTestLabels(){

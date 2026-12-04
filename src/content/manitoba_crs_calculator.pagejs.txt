@@ -7,23 +7,31 @@
   function val(id) { return parseInt(g(id).value) || 0; }
 
   function calculate() {
-    var age      = val('age');
-    var edu      = val('education');
-    var lang     = val('clbLevel');
-    var spEdu    = g('marital').value === 'spouse' ? val('spouseEducation') : 0;
-    var spLang   = g('marital').value === 'spouse' ? val('clbSpouse') : 0;
-    var canExp   = val('canadaExp');
-    var forExp   = val('foreignExp');
-    var spExp    = g('marital').value === 'spouse' ? val('spouseExp') : 0;
-    var study    = val('canadaStudy');
-    var sibling  = val('sibling');
-    var nomBonus = val('nomineeBonus');
-    var french   = val('frenchLevel');
-    var francoComm = val('frenchCommunity');
-
-    var spouse   = spEdu + spLang + spExp;
-    var work     = canExp + forExp;
-    var total    = age + edu + lang + spouse + work + study + sibling + nomBonus + french + francoComm;
+var gi = function (id) { var e = g(id); return e ? (parseInt(e.value, 10) || 0) : 0; };
+    var isSp = g('marital').value === 'spouse';
+    var spL = gi('clbSpouse'), L1 = gi('clbLevel');
+    var R = CRSCore.score({
+      rules: CRSCore.defaultRules(),
+      age: g('age').value || '45',
+      spouse: isSp,
+      edu: gi('education'),
+      clb: [L1, L1, L1, L1],
+      l2: null,
+      cwe: gi('canadaExp'),
+      fw: gi('foreignExp'),
+      sp: isSp ? { edu: gi('spouseEducation'), clb: spL >= 4 ? [spL, spL, spL, spL] : null, cwe: gi('spouseExp') } : null,
+      pnp: gi('nomineeBonus') > 0,
+      sibling: gi('sibling'),
+      french: gi('frenchLevel'),
+      study: gi('canadaStudy')
+    });
+    var newRules = CRSCore.defaultRules() === 'new';
+    var age = R.parts.age, edu = R.parts.edu, lang = R.parts.l1 + R.parts.l2;
+    var canExp = newRules ? R.L : R.parts.cwe, forExp = R.C, work = canExp;
+    var spouse = R.B, study = gi('canadaStudy'), sibling = gi('sibling'), french = gi('frenchLevel');
+    var nomBonus = gi('nomineeBonus') > 0 ? 600 : 0, bonus = nomBonus;
+    var jobOffer = 0, phd = 0, saskConn = 0, francoComm = 0;
+    var total = R.total;
 
     // Update summary mini cards
     g('totalScore').textContent = total;

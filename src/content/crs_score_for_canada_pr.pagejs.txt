@@ -15,10 +15,7 @@
 // Mini CRS Estimator
 (function(){
   document.getElementById('estBtn').addEventListener('click', function(){
-    var age  = parseInt(document.getElementById('estAge').value)  || 0;
-    var edu  = parseInt(document.getElementById('estEdu').value)  || 0;
-    var lang = parseInt(document.getElementById('estLang').value) || 0;
-    var exp  = parseInt(document.getElementById('estExp').value)  || 0;
+    var gi = function (id) { return parseInt(document.getElementById(id).value, 10) || 0; };
 
     if (!document.getElementById('estAge').value ||
         !document.getElementById('estEdu').value ||
@@ -28,7 +25,19 @@
       return;
     }
 
-    var total = age + edu + lang + exp;
+    var clbLevel = gi('estLang');
+    var R = window.CRSCore.score({
+      rules: window.CRSCore.defaultRules(),
+      age: document.getElementById('estAge').value,
+      spouse: false,
+      edu: gi('estEdu'),
+      clb: [clbLevel, clbLevel, clbLevel, clbLevel],
+      l2: null,
+      cwe: gi('estExp'),
+      fw: 0
+    });
+    var total = R.A + R.L;
+    var lang = clbLevel >= 7 ? clbLevel : 0;
     var result = document.getElementById('estResult');
     var scoreEl = document.getElementById('estScore');
     var verdictEl = document.getElementById('estVerdict');
@@ -36,8 +45,8 @@
     scoreEl.textContent = total;
 
     var verdict = '';
-    if (lang === 0) {
-      verdict = '⚠️ Your language score is below Express Entry eligibility. Improve your IELTS/CELPIP to CLB 7+ first.';
+    if (clbLevel < 7) {
+      verdict = '⚠️ Your language level is below the usual Express Entry minimum for most programs. Improve your IELTS/CELPIP to CLB 7+ first.';
     } else if (total >= 520) {
       verdict = '✅ Excellent! This core score is very competitive for all-program Express Entry draws.';
     } else if (total >= 490) {

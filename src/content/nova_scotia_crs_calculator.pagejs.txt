@@ -7,27 +7,31 @@
   function v(id) { return parseInt(g(id).value) || 0; }
 
   function calculate() {
-    var age       = v('age');
-    var edu       = v('education');
-    var lang      = v('clbLevel');
-    var french    = v('frenchLevel');
-    var canExp    = v('canadaExp');
-    var forExp    = v('foreignExp');
-    var study     = v('canadaStudy');
-    var sibling   = v('sibling');
-    var nomBonus  = v('nomineeBonus');
-    var jobOffer  = v('jobOffer');
-    var phd       = v('phdBonus');
-
-    var isSpouse  = g('marital').value === 'spouse';
-    var spEdu     = isSpouse ? v('spouseEducation') : 0;
-    var spLang    = isSpouse ? v('clbSpouse')       : 0;
-    var spExp     = isSpouse ? v('spouseExp')        : 0;
-    var spouse    = spEdu + spLang + spExp;
-
-    var work      = canExp + forExp;
-    var bonus     = nomBonus + jobOffer;
-    var total     = age + edu + lang + french + work + study + sibling + bonus + phd + spouse;
+var gi = function (id) { var e = g(id); return e ? (parseInt(e.value, 10) || 0) : 0; };
+    var isSp = g('marital').value === 'spouse';
+    var spL = gi('clbSpouse'), L1 = gi('clbLevel');
+    var R = CRSCore.score({
+      rules: CRSCore.defaultRules(),
+      age: g('age').value || '45',
+      spouse: isSp,
+      edu: gi('education'),
+      clb: [L1, L1, L1, L1],
+      l2: null,
+      cwe: gi('canadaExp'),
+      fw: gi('foreignExp'),
+      sp: isSp ? { edu: gi('spouseEducation'), clb: spL >= 4 ? [spL, spL, spL, spL] : null, cwe: gi('spouseExp') } : null,
+      pnp: gi('nomineeBonus') > 0,
+      sibling: gi('sibling'),
+      french: gi('frenchLevel'),
+      study: gi('canadaStudy')
+    });
+    var newRules = CRSCore.defaultRules() === 'new';
+    var age = R.parts.age, edu = R.parts.edu, lang = R.parts.l1 + R.parts.l2;
+    var canExp = newRules ? R.L : R.parts.cwe, forExp = R.C, work = canExp;
+    var spouse = R.B, study = gi('canadaStudy'), sibling = gi('sibling'), french = gi('frenchLevel');
+    var nomBonus = gi('nomineeBonus') > 0 ? 600 : 0, bonus = nomBonus;
+    var jobOffer = 0, phd = 0, saskConn = 0, francoComm = 0;
+    var total = R.total;
 
     // Mini summary cards
     g('totalScore').textContent = total;
@@ -46,7 +50,6 @@
     g('tStudy').textContent  = study;
     g('tSibling').textContent= sibling;
     g('tBonus').textContent  = bonus;
-    g('tPhd').textContent    = phd;
     g('tTotal').innerHTML    = '<strong>' + total + '</strong>';
 
     // Sidebar
@@ -83,7 +86,7 @@
   g('resetBtn').addEventListener('click', function () {
     setTimeout(function () {
       ['totalScore','langPts','eduPts','workPts'].forEach(function(id){ g(id).textContent = 0; });
-      ['tAge','tEdu','tLang','tCanExp','tSpouse','tForeign','tFrench','tStudy','tSibling','tBonus','tPhd'].forEach(function(id){ g(id).textContent = 0; });
+      ['tAge','tEdu','tLang','tCanExp','tSpouse','tForeign','tFrench','tStudy','tSibling','tBonus'].forEach(function(id){ g(id).textContent = 0; });
       g('tTotal').innerHTML = '<strong>0</strong>';
       g('sideScore').textContent = 0;
       g('eligBanner').style.display = 'none';

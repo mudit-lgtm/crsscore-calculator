@@ -2,46 +2,34 @@
 
 ;
 
-/* ─── CRS DATA TABLES ─── */
-var AGE_SINGLE={0:0,99:99,105:105,110:110,94:94,88:88,83:83,77:77,72:72,66:66,61:61,55:55,50:50,39:39,28:28,17:17,6:6};
-var AGE_SPOUSE_MAP={110:100,105:95,99:90,94:85,88:80,83:75,77:70,72:65,66:60,61:55,55:50,50:45,39:35,28:25,17:15,6:5,0:0};
-
-var EDU_SINGLE={0:0,30:30,90:90,98:98,120:120,128:128,135:135,150:150};
-var EDU_SPOUSE={0:0,30:28,90:84,98:91,120:112,128:119,135:126,150:140};
-
-var LANG_CLB_SINGLE={4:6,5:6,6:9,7:17,8:23,9:31,10:34};
-var LANG_CLB_SPOUSE={4:6,5:6,6:8,7:16,8:22,9:29,10:32};
-
-var CAN_EXP_SINGLE={0:0,40:40,53:53,64:64,72:72,80:80};
-var CAN_EXP_SPOUSE={0:0,40:35,53:46,64:56,72:63,80:70};
-
+/* Scoring comes from the shared IRCC-accurate engine (crs-core.js). */
 function calcSpouse(){
-  var ageVal=parseInt(document.getElementById('yourAge').value)||0;
-  var eduVal=parseInt(document.getElementById('yourEdu').value)||0;
-  var clbVal=parseInt(document.getElementById('yourLang').value)||4;
-  var canExpVal=parseInt(document.getElementById('yourCanExp').value)||0;
-  var spouseLang=parseInt(document.getElementById('spouseLang').value);
-  var spouseEdu=parseInt(document.getElementById('spouseEdu').value)||0;
-  var spouseWork=parseInt(document.getElementById('spouseWork').value)||0;
-  var adaptability=parseInt(document.getElementById('hasAdaptability').value)||0;
+  var gi=function(id){return parseInt(document.getElementById(id).value,10)||0;};
+  var ageVal=document.getElementById('yourAge').value||'45';
+  var eduVal=gi('yourEdu');
+  var clbVal=gi('yourLang')||4;
+  var canExpVal=gi('yourCanExp');
+  var spLangRaw=document.getElementById('spouseLang').value;
+  var spouseClb=(spLangRaw===''||spLangRaw==='-1')?null:parseInt(spLangRaw,10);
+  var spouseEduCode=gi('spouseEdu');
+  var spouseWorkYears=gi('spouseWork');
+  var extra=gi('hasAdaptability');
+  var rules=window.CRSCore.defaultRules();
+  var common={rules:rules,age:ageVal,edu:eduVal,clb:[clbVal,clbVal,clbVal,clbVal],l2:null,cwe:canExpVal,fw:0,
+    pnp:extra===600,french:(extra===25||extra===50)?extra:0,study:(extra===15||extra===30)?extra:0};
+  var single=window.CRSCore.score(Object.assign({spouse:false,sp:null},common));
+  var sp=window.CRSCore.score(Object.assign({spouse:true,sp:{edu:spouseEduCode,clb:spouseClb?[spouseClb,spouseClb,spouseClb,spouseClb]:null,cwe:spouseWorkYears}},common));
+  var spPts=window.CRSCore.spousePoints({edu:spouseEduCode,clb:spouseClb?[spouseClb,spouseClb,spouseClb,spouseClb]:null,cwe:spouseWorkYears});
+  var newRules=rules==='new';
 
-  if(isNaN(spouseLang)||spouseLang===-1) spouseLang=0;
+  var ageNoSpouse=single.parts.age, eduNoSpouse=single.parts.edu, langNoSpouse=single.parts.l1;
+  var canExpNoSpouse=newRules?single.L:single.parts.cwe;
+  var totalNoSpouse=single.total;
 
-  /* WITHOUT SPOUSE calculation */
-  var ageNoSpouse=ageVal;
-  var eduNoSpouse=EDU_SINGLE[eduVal]||0;
-  var langNoSpouse=(LANG_CLB_SINGLE[Math.min(clbVal,10)]||6)*4;
-  var canExpNoSpouse=canExpVal;
-  var totalNoSpouse=ageNoSpouse+eduNoSpouse+langNoSpouse+canExpNoSpouse+adaptability;
-
-  /* WITH SPOUSE calculation */
-  var ageWithSpouse=AGE_SPOUSE_MAP[ageVal]!==undefined?AGE_SPOUSE_MAP[ageVal]:Math.round(ageVal*0.91);
-  var eduWithSpouse=EDU_SPOUSE[eduVal]||0;
-  var langClbCapped=Math.min(clbVal,10);
-  var langWithSpouse=(LANG_CLB_SPOUSE[langClbCapped]||6)*4;
-  var canExpWithSpouse=CAN_EXP_SPOUSE[canExpVal]!==undefined?CAN_EXP_SPOUSE[canExpVal]:Math.round(canExpVal*0.875);
-  var spouseBonus=Math.min(40,spouseLang+spouseEdu+spouseWork);
-  var totalWithSpouse=ageWithSpouse+eduWithSpouse+langWithSpouse+canExpWithSpouse+spouseBonus+adaptability;
+  var ageWithSpouse=sp.parts.age, eduWithSpouse=sp.parts.edu, langWithSpouse=sp.parts.l1;
+  var spouseBonus=sp.B;
+  var spouseLang=spPts.lang, spouseEdu=spPts.edu, spouseWork=spPts.cwe;
+  var totalWithSpouse=sp.total;
 
   var diff=totalWithSpouse-totalNoSpouse;
   var diffLabel=diff>0?'+'+diff+' pts advantage with spouse':diff===0?'Equal score either way':Math.abs(diff)+' pts lower with spouse';

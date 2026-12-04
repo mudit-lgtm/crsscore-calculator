@@ -8,7 +8,7 @@ export const Route = createFileRoute("/blog/crs-score-by-age")({
   head: () => ({
     meta: [
       {
-            "title": "CRS Score by Age - Points for Every Age 18 to 47"
+            "title": "CRS Score by Age - Points for Every Age 18 to 45+"
       },
       {
             "name": "description",
@@ -36,7 +36,7 @@ export const Route = createFileRoute("/blog/crs-score-by-age")({
       },
       {
             "property": "og:title",
-            "content": "CRS Score by Age - Points for Every Age 18 to 47"
+            "content": "CRS Score by Age - Points for Every Age 18 to 45+"
       },
       {
             "property": "og:description",
@@ -68,7 +68,7 @@ export const Route = createFileRoute("/blog/crs-score-by-age")({
       },
       {
             "name": "twitter:title",
-            "content": "CRS Score by Age - Points for Every Age 18 to 47"
+            "content": "CRS Score by Age - Points for Every Age 18 to 45+"
       },
       {
             "name": "twitter:description",

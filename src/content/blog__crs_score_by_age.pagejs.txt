@@ -2,37 +2,34 @@
 
 ;
 
-/* ── Official IRCC CRS Age Points Data ────────────────── */
+/* ── IRCC CRS age points (generated from the shared engine) ───────────── */
 var AGE_DATA = [
   {age:"17 or younger", single:0,  spouse:0,  status:"Ineligible"},
-  {age:"18–35",         single:110, spouse:100, status:"Peak"},
-  {age:"36",            single:105, spouse:95,  status:"Good"},
-  {age:"37",            single:99,  spouse:90,  status:"Good"},
-  {age:"38",            single:94,  spouse:85,  status:"Good"},
-  {age:"39",            single:88,  spouse:80,  status:"Moderate"},
-  {age:"40",            single:83,  spouse:75,  status:"Moderate"},
-  {age:"41",            single:77,  spouse:70,  status:"Moderate"},
-  {age:"42",            single:72,  spouse:65,  status:"Low"},
-  {age:"43",            single:66,  spouse:60,  status:"Low"},
-  {age:"44",            single:61,  spouse:55,  status:"Low"},
-  {age:"45",            single:55,  spouse:50,  status:"Very Low"},
-  {age:"46",            single:50,  spouse:45,  status:"Very Low"},
-  {age:"47+",           single:0,   spouse:0,   status:"None"}
+  {age:"18",            single:99, spouse:90, status:"Good"},
+  {age:"19",            single:105, spouse:95, status:"Good"},
+  {age:"20–29",         single:110, spouse:100, status:"Peak"},
+  {age:"30",            single:105, spouse:95, status:"Good"},
+  {age:"31",            single:99, spouse:90, status:"Good"},
+  {age:"32",            single:94, spouse:85, status:"Good"},
+  {age:"33",            single:88, spouse:80, status:"Moderate"},
+  {age:"34",            single:83, spouse:75, status:"Moderate"},
+  {age:"35",            single:77, spouse:70, status:"Moderate"},
+  {age:"36",            single:72, spouse:65, status:"Moderate"},
+  {age:"37",            single:66, spouse:60, status:"Low"},
+  {age:"38",            single:61, spouse:55, status:"Low"},
+  {age:"39",            single:55, spouse:50, status:"Low"},
+  {age:"40",            single:50, spouse:45, status:"Low"},
+  {age:"41",            single:39, spouse:35, status:"Very Low"},
+  {age:"42",            single:28, spouse:25, status:"Very Low"},
+  {age:"43",            single:17, spouse:15, status:"Very Low"},
+  {age:"44",            single:6,  spouse:5,  status:"Very Low"},
+  {age:"45+",           single:0,  spouse:0,  status:"None"}
 ];
-
-/* ── Exact lookup for checker ─────────────────────────── */
-var AGE_LOOKUP_SINGLE = {
-  17:0,18:110,19:110,20:110,21:110,22:110,23:110,24:110,25:110,
-  26:110,27:110,28:110,29:110,30:110,31:110,32:110,33:110,34:110,
-  35:110,36:105,37:99,38:94,39:88,40:83,41:77,42:72,43:66,
-  44:61,45:55,46:50
-};
-var AGE_LOOKUP_SPOUSE = {
-  17:0,18:100,19:100,20:100,21:100,22:100,23:100,24:100,25:100,
-  26:100,27:100,28:100,29:100,30:100,31:100,32:100,33:100,34:100,
-  35:100,36:95,37:90,38:85,39:80,40:75,41:70,42:65,43:60,
-  44:55,45:50,46:45
-};
+function ageLookup(age, spouse){
+  if (window.CRSCore) return window.CRSCore.agePoints(age, !!spouse);
+  var r = AGE_DATA.filter(function(d){return d.age===String(age)||(age>=20&&age<=29&&d.age==="20–29")||(age>=45&&d.age==="45+")})[0];
+  return r ? (spouse ? r.spouse : r.single) : 0;
+}
 
 /* ── Populate table ───────────────────────────────────── */
 (function(){
@@ -56,13 +53,7 @@ var AGE_LOOKUP_SPOUSE = {
 (function(){
   var container = document.getElementById('ageBarRows');
   if(!container) return;
-  var rows = [
-    {lbl:'18–35', val:110},{lbl:'36', val:105},{lbl:'37', val:99},
-    {lbl:'38', val:94},{lbl:'39', val:88},{lbl:'40', val:83},
-    {lbl:'41', val:77},{lbl:'42', val:72},{lbl:'43', val:66},
-    {lbl:'44', val:61},{lbl:'45', val:55},{lbl:'46', val:50},
-    {lbl:'47+', val:0}
-  ];
+  var rows = AGE_DATA.slice(1).map(function(d){return {lbl:d.age,val:d.single};});
   var max = 110;
   rows.forEach(function(r){
     var pct = Math.round(r.val/max*100);
@@ -84,10 +75,10 @@ function checkAge(){
 
   var pts, spouseNote;
   if(marital === 'spouse'){
-    pts = age <= 17 ? 0 : (AGE_LOOKUP_SPOUSE[age] !== undefined ? AGE_LOOKUP_SPOUSE[age] : 0);
+    pts = ageLookup(age, true);
     spouseNote = 'With accompanying spouse';
   } else {
-    pts = age <= 17 ? 0 : (AGE_LOOKUP_SINGLE[age] !== undefined ? AGE_LOOKUP_SINGLE[age] : 0);
+    pts = ageLookup(age, false);
     spouseNote = 'Without spouse';
   }
 
@@ -100,7 +91,7 @@ function checkAge(){
   else if(pts >= 80){verdict='✅ Very Competitive';bgColour='#eff6ff';advice='Your age points are strong. Focus on maximising IELTS to CLB 9 and exploring PNP streams for the highest possible total CRS.';}
   else if(pts >= 60){verdict='⚠️ Moderate — Act Now';bgColour='#fffbeb';advice='Your age points are declining. Apply as soon as possible and focus on IELTS improvement, French language, and PNP applications to compensate.';}
   else if(pts > 0){verdict='⚠️ Low — Prioritise PNP';bgColour='#fff0f0';advice='Low age points. A PNP nomination (+600 pts) or French CLB 7+ (French draws cut off at 310–370) are your strongest pathways.';}
-  else{verdict='❌ Zero Age Points — PNP Essential';bgColour='#fff0f0';advice='Zero age points at 47+. Express Entry is still possible via PNP nomination (+600 pts), French-language draws, or a qualifying Canadian job offer.';}
+  else{verdict='❌ Zero Age Points — PNP Essential';bgColour='#fff0f0';advice='Zero age points at 45+. Express Entry is still possible via PNP nomination (+600 pts), French-language draws, or a qualifying Canadian job offer.';}
 
   var html='<div style="background:'+bgColour+';border-radius:12px;padding:16px;margin-bottom:12px;">'
     +'<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">'
