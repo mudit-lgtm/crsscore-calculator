@@ -36,6 +36,7 @@ export const Route = createFileRoute("/privacy-policy")({
       }
 ],
     scripts: [
+      { type: "application/ld+json", children: "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://crscalculator.site/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Privacy Policy\", \"item\": \"https://crscalculator.site/privacy-policy\"}]}" },
       
     ],
   }),
