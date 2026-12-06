@@ -188,7 +188,7 @@ html {
   color: #9ca3af;
   margin: 0;
 }
-.site-footer__grid h4 {
+.site-footer__grid h3 {
   color: #fff;
   font-size: 12px;
   font-weight: 700;
@@ -392,8 +392,8 @@ html {
 }
 
 /* Quiet disclaimer note */
-.crs-note{margin:14px auto;max-width:1100px;padding:10px 14px;border:1px solid var(--border, #e5e7eb);border-radius:8px;background:transparent;font-size:.8rem;line-height:1.5;color:inherit;opacity:.85}
-.crs-note a{color:#d32f2f;text-decoration:underline}
+.crs-note{margin:14px auto;max-width:1100px;padding:10px 14px;border:1px solid var(--border, #e5e7eb);border-radius:8px;background:transparent;font-size:.8rem;line-height:1.5;color:#374151}
+.crs-note a{color:#b71c1c;text-decoration:underline}
 .crs-disclaimer-line{font-size:.75rem;opacity:.8;margin-top:10px;text-align:center}
 .crs-disclaimer-line a{text-decoration:underline}
 .site-footer__cookie{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0;text-decoration:underline}
@@ -402,25 +402,20 @@ html {
 .crs-ad-anchor:empty{display:none}
 .crs-ad-anchor{margin:16px auto;max-width:1100px;min-height:90px}
 /* Consent bar */
-.crs-consent{position:static;width:100%;background:#fff;color:#1f2937;border-bottom:2px solid #d32f2f;padding:8px 14px;font-size:.82rem}
+.crs-consent{position:fixed;left:0;right:0;bottom:0;z-index:9999;width:100%;background:#fff;color:#1f2937;border-top:2px solid #d32f2f;box-shadow:0 -2px 10px rgba(0,0,0,.12);padding:8px 14px;font-size:.82rem}
 .crs-consent__row{max-width:1100px;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .crs-consent__row p{margin:0;flex:1 1 280px;line-height:1.4}
-.crs-consent a{color:#d32f2f;text-decoration:underline}
+.crs-consent a{color:#b71c1c;text-decoration:underline}
 .crs-consent__btns{display:flex;gap:8px}
 .crs-consent__btns button{border:1px solid #d32f2f;background:#fff;color:#d32f2f;border-radius:6px;padding:6px 12px;font-weight:600;cursor:pointer;font-size:.8rem}
 .crs-consent__btns button:first-child{background:#d32f2f;color:#fff}
 .crs-consent__panel{max-width:600px;margin:0 auto;display:grid;gap:8px}
 .crs-consent__panel p{margin:0}
 
-/* Keep consent controls in the page flow on phones so they never cover calculators. */
+/* Compact, fixed at the bottom on phones: fixed positioning avoids layout shift when it appears. */
 @media (max-width: 640px) {
   .crs-consent {
-    position: static;
-    inset: auto;
-    z-index: auto;
-    width: 100%;
-    box-shadow: none;
-    padding: 8px 12px;
+    padding: 6px 12px;
     font-size: .78rem;
   }
   .crs-consent__row {
@@ -443,3 +438,18 @@ html {
     white-space: normal;
   }
 }
+
+/* accessibility: links inside text must be distinguishable without colour */
+p a,li a,.hint a,.breadcrumb a,.src a,.tiny a{text-decoration:underline !important}
+p a.btn,li a.btn,a.btn-red,a[class*="btn"]{text-decoration:none !important}
+
+/* contrast fixes */
+.page-hero p,.page-hero .last-updated,.page-hero time{color:#fff !important;opacity:1 !important}
+.last-updated{color:#4b5563}
+.hero .breadcrumb,.hero .breadcrumb a,.hero .breadcrumb span{color:#fff !important}
+.breadcrumbs,.breadcrumbs a,.breadcrumbs span{color:#4b5563}
+.site-footer__bottom p,.site-footer__bottom a,.crs-disclaimer-line{color:#b8bcc6 !important}
+.crs-disclaimer-line a{color:#ffb4ab !important;text-decoration:underline}
+.step-text a,.step-t a{text-decoration:underline !important}
+.page-hero .last-updated{background:transparent !important}
+nav.breadcrumbs,nav.breadcrumbs a,nav.breadcrumbs span{color:#4b5563 !important}
