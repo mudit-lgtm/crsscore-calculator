@@ -11,12 +11,12 @@ export const Route = createFileRoute("/about")({
       },
       {
             "name": "description",
-            "content": "Who we are, how our CRS calculator is built on the official IRCC grid, and how we keep the scoring rules and Express Entry draw data current."
+            "content": "About CRS Score Calculator and its founder Mudit Agarwal: why it was built on the official IRCC grid and how the rules and draw data are kept current."
       },
       { "property": "og:title", "content": "About CRS Calculator - Who Builds This Free Tool" },
-      { "property": "og:description", "content": "Who we are, how our CRS calculator is built on the official IRCC grid, and how we keep the scoring rules and Express Entry draw data current." },
+      { "property": "og:description", "content": "About CRS Score Calculator and its founder Mudit Agarwal: why it was built on the official IRCC grid and how the rules and draw data are kept current." },
       { "name": "twitter:title", "content": "About CRS Calculator - Who Builds This Free Tool" },
-      { "name": "twitter:description", "content": "Who we are, how our CRS calculator is built on the official IRCC grid, and how we keep the scoring rules and Express Entry draw data current." },
+      { "name": "twitter:description", "content": "About CRS Score Calculator and its founder Mudit Agarwal: why it was built on the official IRCC grid and how the rules and draw data are kept current." },
       { "property": "og:url", "content": "https://crscalculator.site/about" },
       { "property": "og:type", "content": "website" },
       { "name": "twitter:card", "content": "summary_large_image" }
@@ -36,6 +36,7 @@ export const Route = createFileRoute("/about")({
       }
 ],
     scripts: [
+      { type: "application/ld+json", children: "{\"@context\": \"https://schema.org\", \"@type\": \"AboutPage\", \"url\": \"https://crscalculator.site/about\", \"mainEntity\": {\"@type\": \"Person\", \"name\": \"Mudit Agarwal\", \"jobTitle\": \"Digital Marketer\", \"description\": \"Founder and editor of CRS Score Calculator. Digital marketer with lead-generation experience in the IELTS and migration space.\", \"worksFor\": {\"@type\": \"Organization\", \"name\": \"CRS Score Calculator\", \"url\": \"https://crscalculator.site\"}}}" },
       { type: "application/ld+json", children: "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://crscalculator.site/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"About CRS Calculator\", \"item\": \"https://crscalculator.site/about\"}]}" },
       
     ],
